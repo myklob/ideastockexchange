@@ -609,6 +609,91 @@ class TestAFormIsBuiltWhenItsLinkIsUsed(unittest.TestCase):
             self.assertFalse(r['open'], f'{how}: the script claimed a link it could not serve'); self.assertEqual(r['forms'], 0, how)
 
 
+POSTER = PAGE + r"""
+var out = {}, C = load();
+var about = put(job.about), link = put(job.link), bare = put(job.bare), own = put(job.own);
+C.wire();
+later.forEach(function (fn) { fn(); });
+out.asked = asked.map(function (x) { return x.url; });
+out.early = link.fire('click').prevented;
+arrive(asked[0], 200, job.forms);
+out.held = link.fire('click', {ctrlKey: true}).prevented;
+link.fire('pointerdown'); out.click = link.fire('click').prevented;
+var form = link.nextElementSibling;
+out.open = !!(form && form.open); out.built = html(form);
+form.querySelector('[name=text]').value = job.text;
+form.fire('submit'); out.url = opened.pop();
+link.fire('pointerdown'); link.fire('click'); out.shut = !form.open;
+link.fire('pointerdown'); link.fire('click'); out.kept = form.open && form.querySelector('[name=text]').value; out.forms = body.querySelectorAll('form.add').length;
+out.bare = bare.fire('click').prevented;
+own.fire('pointerdown'); out.own = own.fire('click').prevented;
+var mine = own.nextElementSibling;
+out.ownBuilt = html(mine);
+mine.querySelector('[name=text]').value = job.text;
+mine.fire('submit'); out.ownUrl = opened.pop();
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+@unittest.skipUnless(shutil.which('node'), 'node is not installed')
+class TestAnAnswerToOneArgumentIsTypedOnThePage(unittest.TestCase):
+    """A link that posts one kind of answer (the respond page's, and the questions at the foot of a claim page) went
+    straight to GitHub, where a reader with no account met a sign-in page before anywhere to type and nothing compared
+    the words with the claims the site has. It opens the table's own form on the page instead, naming what is being
+    answered, and the form sends the kind of post and the argument with everything else."""
+
+    TEXT = 'Miracle on 34th Street opened in June 1947.'
+
+    @classmethod
+    def setUpClass(cls):
+        import render_site as RS, vocab as V
+        cls.RS, cls.kind = RS, V.BY_ID['truth.premise-false']
+        post = RS.vocab_post(cls.kind)
+        # what the respond page's own script makes of the link: the page and the argument added to its address
+        link = post.replace('tag=truth.premise-false', 'tag=truth.premise-false&amp;page=a-page&amp;row=a-row')
+        own = RS.github_link([('template', 'contribute.yml'), ('page', 'a-claim'), ('section', 'argument'), ('side', 'disagree'),
+                              ('tag', 'truth.premise-false')], cls.kind['label'])
+        cls.about = 'The argument: \u201cA summer release.\u201d, listed on \u201cDie Hard.\u201d.'
+        cls.out = run_node({'script': 'contribute.js', 'forms': RS.forms_fragment(), 'about': f'<p id="row">{cls.about}</p>', 'link': link, 'bare': post,
+                            'own': own, 'text': cls.TEXT}, POSTER)
+
+    def test_until_the_forms_arrive_the_link_goes_where_its_address_says(self):
+        self.assertEqual(self.out['asked'], ['data/forms.html'], 'a page with a post link and no Add link never fetched the forms')
+        self.assertFalse(self.out['early'], 'a click before the forms arrived was stopped, so it did nothing')
+
+    def test_a_click_opens_a_form_that_names_the_kind_of_answer_and_what_it_answers(self):
+        o = self.out
+        self.assertTrue(o['click']); self.assertTrue(o['open'], 'the link did not open a form on the page')
+        self.assertIn(f'>{self.kind["label"]}</label>', o['built'], 'the form is not headed by the kind of answer')
+        self.assertIn(html.escape(self.about, quote=False), o['built'], 'the form does not say which argument is being answered')
+        self.assertIn('name="tag" value="truth.premise-false"', o['built']); self.assertIn('name="row" value="a-row"', o['built'])
+        self.assertIn('data-page="a-page"', o['built']); self.assertIn('data-index="data/claims_index.json"', o['built'])
+        self.assertIn('Copy as text', o['built'], 'a reader with no GitHub account has no way to take the post with them')
+
+    def test_the_form_sends_the_kind_of_post_and_the_argument_it_answers(self):
+        q = parse_qs(urlsplit(self.out['url']).query)
+        self.assertEqual({k: q[k] for k in ('template', 'labels', 'page', 'section', 'side', 'tag', 'row', 'text')},
+                         {'template': ['contribute.yml'], 'labels': ['contribution'], 'page': ['a-page'], 'section': ['argument'], 'side': ['disagree'],
+                          'tag': ['truth.premise-false'], 'row': ['a-row'], 'text': [self.TEXT]})
+        self.assertEqual(q['title'], [f'{self.kind["label"]}: {self.TEXT}'])
+
+    def test_a_second_click_closes_it_and_a_third_brings_back_what_was_typed(self):
+        self.assertTrue(self.out['shut']); self.assertEqual(self.out['kept'], self.TEXT); self.assertEqual(self.out['forms'], 1)
+
+    def test_a_click_with_a_key_held_and_a_link_that_names_no_page_are_left_to_the_browser(self):
+        self.assertFalse(self.out['held'], 'a click that asked for a new tab was stopped')
+        self.assertFalse(self.out['bare'], 'a post link that names no page has nothing to fill a form in with, and was stopped')
+
+    def test_a_question_at_the_foot_of_a_claim_page_opens_its_form_too(self):
+        self.assertTrue(self.out['own'])
+        self.assertIn('name="tag" value="truth.premise-false"', self.out['ownBuilt']); self.assertNotIn('name="row"', self.out['ownBuilt'])
+        self.assertNotIn('class="fine about"', self.out['ownBuilt'])
+        q = parse_qs(urlsplit(self.out['ownUrl']).query)
+        self.assertEqual((q['page'], q['tag'], q['side'], q['text']), (['a-claim'], ['truth.premise-false'], ['disagree'], [self.TEXT]))
+        self.assertNotIn('row', q)
+        self.assertEqual(q['title'], [f'{self.kind["label"]}: {self.TEXT}'])
+
+
 LISTED = PAGE + r"""
 var out = {steps: []}, C = load();
 global.setTimeout = function (fn) { fn(); return 1; };
@@ -897,7 +982,8 @@ class TestAPhonesTitleCarriesTheWholePost(unittest.TestCase):
         posts = [dict(section='argument', side='disagree', page='a-page', fields={'text': claim}),
                  dict(section='evidence', side='agree', page='a-page', fields={'text': claim, 'source': 'GAO, 2024'}),
                  dict(section='belief', side='agree', page='', fields={'text': claim, 'topic': 'Food + farming [US]'}),
-                 dict(section='argument', side='agree', page='a-page', fields={'text': claim * 3})]
+                 dict(section='argument', side='agree', page='a-page', fields={'text': claim * 3}),
+                 dict(section='argument', side='disagree', page='a-page', fields={'text': claim, 'tag': 'truth.premise-false', 'row': 'a-row'})]
         agents = [['Mozilla/5.0 (Linux; Android 14; Pixel 8)', 5], ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)', 5],
                   ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5], ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0],
                   ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10]]
@@ -913,7 +999,10 @@ class TestAPhonesTitleCarriesTheWholePost(unittest.TestCase):
             got.append(K.submission({'number': 1, 'title': q['title'][0], 'body': None, 'labels': q['labels']}))
         self.assertEqual([(g['fields'].get('page'), g['fields'].get('section'), g['fields'].get('side'), g['fields']['text'], g['dropped']) for g in got],
                          [('a-page', 'argument', 'disagree', claim, False), ('a-page', 'evidence', 'agree', claim, True),
-                          (None, None, None, claim, False), ('', '', '', '', False)], 'a claim too long for a title must not be filed cut')
+                          (None, None, None, claim, False), ('', '', '', '', False), ('a-page', 'argument', 'disagree', claim, False)],
+                         'a claim too long for a title must not be filed cut')
+        self.assertEqual((got[4]['fields']['tag'], got[4]['fields']['row']), ('truth.premise-false', 'a-row'),
+                         'an answer to one argument, sent from a phone, lost its kind or the argument it answers')
         self.assertEqual(got[2]['fields']['topic'], 'Food + farming US')
 
 
@@ -925,8 +1014,9 @@ class TestItIsPlainScript(unittest.TestCase):
         for token in ('=>', 'const ', 'let ', '`', 'class '):
             self.assertNotIn(token, src, f'{token!r} is not ES5')
         # every page loads this file, so it is held short. It grew by the two dozen lines that hand a signed-in reader's
-        # thumbs to account.js, which is fetched only for a reader who signs in and holds everything else about accounts
-        self.assertLessEqual(src.count('\n'), 745)
+        # thumbs to account.js, which is fetched only for a reader who signs in and holds everything else about accounts,
+        # and by the three dozen that open an answer to one argument as a form on the page and send its kind and the argument
+        self.assertLessEqual(src.count('\n'), 790)
         for word in ('Copy as text', 'add it here as well', 'open it and vote', 'data/forms.html'):
             self.assertIn(word, src, f'the script lost {word!r}')
         self.assertIn("voteUrl(repo, c.key, 'disagree', null, c.text)", src, 'a match offers no disagree link')

@@ -214,12 +214,14 @@
   }
   function phoneTitle(prefix, text, section, side, page, fields) {
     var belief = section === 'belief', more = false, k, whole, topic, category,
-      known = ['title', 'template', 'labels', 'text', 'page', 'section', 'side', belief ? 'topic' : 'category'];
+      known = ['title', 'template', 'labels', 'text', 'page', 'section', 'side', belief ? 'topic' : 'category'],
+      tag = belief ? '' : fields.tag || '';
+    if (!belief) known.push('tag', tag ? 'row' : 'tag');
     topic = (fields.topic || '').replace(/[\[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
     category = fields.category || '';
     if (/[\s\[\]]/.test(category)) { more = true; category = ''; }
     for (k in fields) if (fields[k] && known.indexOf(k) < 0) more = true;
-    whole = prefix + ': ' + text.replace(/\s+/g, ' ') + ' [' + (belief ? ['belief', topic] : [page, section, side, category && '=' + category]).join(' ').trim() + (more ? ' +' : '') + ']';
+    whole = prefix + ': ' + text.replace(/\s+/g, ' ') + ' [' + (belief ? ['belief', topic] : [page, section, side, category && '=' + category, tag, tag && fields.row]).join(' ').replace(/\s+/g, ' ').trim() + (more ? ' +' : '') + ']';
     return text && whole.length <= TITLE_MAX ? whole : prefix + ': ' + text.slice(0, 60);
   }
 
@@ -240,7 +242,8 @@
        ['source', source], ['url', (fields.url || '').slice(0, 500)], ['date', (fields.date || '').slice(0, 10)],
        ['magnitude', (fields.magnitude || '').slice(0, 30)], ['mag_low', (fields.mag_low || '').slice(0, 30)],
        ['mag_high', (fields.mag_high || '').slice(0, 30)], ['units', (fields.units || '').slice(0, 200)],
-       ['who', (fields.who || '').slice(0, 300)], ['reading', (fields.reading || '').slice(0, 500)]]);
+       ['who', (fields.who || '').slice(0, 300)], ['reading', (fields.reading || '').slice(0, 500)],
+       ['tag', (fields.tag || '').slice(0, 60)], ['row', (fields.row || '').slice(0, 200)]]);
     var free = [['text', text], ['why', fields.why], ['agree', fields.agree], ['disagree', fields.disagree]], q, before;
     while (true) {
       q = fixed + '&' + query(free);
@@ -640,6 +643,41 @@
     return form;
   }
 
+  /* A link that posts one kind of answer about a named page or one argument listed on it (the respond page's "post one",
+     the questions at the foot of a claim page) opens the table's own form here, filled in from the link's address. Sent
+     straight to GitHub, a reader with no account met a sign-in page before anywhere to type, and nothing compared the
+     words with the claims the site has. Null until the forms are in, and for a link that names no page. */
+  var POST = 'a[href*="/issues/new?template=contribute.yml"]';
+  function postFor(link) {
+    var href = link.getAttribute('href') || '', section = field(href, 'section'), side = field(href, 'side') || 'agree';
+    var page = field(href, 'page'), tag = field(href, 'tag'), row = field(href, 'row'), form = link.nextElementSibling;
+    if (!page || !section || !tag) return null;
+    if (form && form.getAttribute('data-post') === href) return form;
+    var src = lazy.forms && (lazy.forms[section + ' ' + side] || lazy.forms[section + ' agree']);
+    if (!src) return null;
+    function set(sel, fn) { var node = form.querySelector(sel); if (node) fn(node); }
+    var heading = (field(href, 'title') || link.textContent).replace(/\s+/g, ' ').replace(/[:\s]*(\[[^\[\]]*\])?[:\s]*$/, ''), about = document.getElementById('row');
+    form = src.cloneNode(true);
+    form.id = 'post-' + tag.replace(/[^a-z0-9]+/g, '-') + (row ? '' : '-' + section);
+    form.setAttribute('data-post', href);
+    form.setAttribute('data-index', UP + 'data/claims_index.json');
+    form.setAttribute('data-page', page);
+    form.setAttribute('data-side', side);
+    set('input[name=page]', function (n) { n.value = page; });
+    set('[name=side]', function (n) { n.value = side; });
+    set('input[name=title]', function (n) { n.value = heading + ': '; });
+    /* the kind of answer, then what is being answered, in the words the page names it by */
+    set('label', function (n) {
+      n.textContent = heading;
+      if (row && about && about.textContent) n.parentNode.insertBefore(el('p', about.textContent, {'class': 'fine about'}), n.nextSibling);
+    });
+    form.insertBefore(el('input', '', {type: 'hidden', name: 'tag', value: tag}), form.firstChild);
+    if (row) form.insertBefore(el('input', '', {type: 'hidden', name: 'row', value: row}), form.firstChild);
+    link.parentNode.insertBefore(form, link.nextSibling);
+    wireForm(form);
+    return form;
+  }
+
   /* over the page where the browser can do that, and otherwise in place under its link, where it already is */
   function show(form) {
     if (form.showPopover && form.hasAttribute('popover')) { try { form.showPopover(); } catch (e) { /* open already */ } return; }
@@ -675,7 +713,7 @@
     var forms = (scope || document).querySelectorAll('form.add');
     for (var i = 0; i < forms.length; i++) wireForm(forms[i]);
     if (scope) return;
-    if (document.querySelector(ADD)) {
+    if (document.querySelector(ADD) || document.querySelector(POST)) {
       /* the forms are for later: they are fetched once the page has loaded and the browser has nothing else to do */
       var later = function () { if (root.requestIdleCallback) root.requestIdleCallback(loadForms, {timeout: 3000}); else root.setTimeout(loadForms, 200); };
       if (document.readyState === 'complete') later(); else root.addEventListener('load', later);
@@ -702,7 +740,7 @@
        the form by the time the click arrives, because the press landed outside it, so the press is what is asked. */
     var closing = null;
     document.addEventListener('pointerdown', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest(ADD) : null;
+      var a = ev.target && ev.target.closest ? ev.target.closest(ADD) || ev.target.closest(POST) : null;
       closing = a && isOpen(a.nextElementSibling) ? a : null;
     });
     document.addEventListener('click', function (ev) {
@@ -711,6 +749,14 @@
         /* with a key held the reader asked for a new tab or window, and GitHub's form opens in it */
         form = ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey ? null : formFor(a);
         if (!form) { placed(a); return; }
+        ev.preventDefault();
+        if (closing === a || isOpen(form)) { if (isOpen(form)) form.hidePopover(); } else show(form);
+        closing = null;
+        return;
+      }
+      a = at && at.closest(POST);
+      form = a && !(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) ? postFor(a) : null;
+      if (form) {
         ev.preventDefault();
         if (closing === a || isOpen(form)) { if (isOpen(form)) form.hidePopover(); } else show(form);
         closing = null;
@@ -732,7 +778,7 @@
   }
 
   var api = {FLAG: FLAG, words: words, grams: grams, idf: idf, score: score, build: build, fold: fold,
-    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, onPhone: onPhone, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor,
+    nearest: nearest, voteUrl: voteUrl, voteTitle: voteTitle, parseVote: parseVote, castVote: castVote, titleFor: titleFor, issueUrl: issueUrl, onPhone: onPhone, wire: wire, openForm: openForm, useForms: useForms, formFor: formFor, postFor: postFor,
     listedHere: listedHere, pointers: pointers, INTEREST_SECTIONS: INTEREST_SECTIONS, NOT_A_CLAIM: NOT_A_CLAIM, showKept: showKept};
   if (typeof module !== 'undefined') module.exports = api;
   if (root) {
