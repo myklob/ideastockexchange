@@ -675,13 +675,13 @@ it and two sourced reasons against it that stood first under "Short reasons that
 arguments on the front of the page", and "The wording makes it sound like it is a strong belief"). That card ranked by how
 many pages lean on a claim and left out whether the claim held up; its first entry had a Score of -0.25. So a claim whose
 Score is below zero is taken off every home page card (`argued_down()`, applied in `home_rows()`), whatever the card ranks
-by, and the two short cards are named for strength and held to it: a belief or reason is listed there only while its Score
+by, and the two short cards are named for the tests their entries pass and held to them (see below): a belief or reason is listed there only while its Score
 is above zero and its truth score is above 0.50 (`ahead()`; 0.50 is what a claim reads while nothing cited stands beneath it,
-and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short and strong reasons takes the top quarter of
+and while 0.50 was enough the owner's short Kialo lines would have put "We need liberals." first, on bare reasons), and Short reasons that test as true and relevant takes the top quarter of
 those by Score (`short_reasons()`), shortest first. Every bar is compared at the two decimals a page shows, so a reader
 can check it against the page, and the cut is a Score and not a count: every reason whose page shows the Score of the
 last one in is in (eight once tied there and the alphabet chose three). **Every list of beliefs shows and ranks by the
-Score the belief's own page leads with** (`by_score()`: the Highest scoring beliefs card and list, Short and strong beliefs,
+Score the belief's own page leads with** (`by_score()`: the Highest scoring beliefs card and list, Short beliefs that test as true,
 the Scores list, Related Beliefs, every position and every cell of a topic page that lists beliefs; a complete belief before a draft, a tie to the page more of the site rests
 on). They once ranked by the belief score, the net of argued weight a page shows under Scoring Engine, which had the
 opposite sign on 41 of 332 beliefs. Never rank or label a list of beliefs by it again. The Highest scoring beliefs card
@@ -704,7 +704,19 @@ follows Scores and nobody's taste: the way to take a weak argument off it is a r
 like this one changes nothing on the day it goes in if every card's first three already pass, and then a test that only
 reads the built page cannot fail: the two tests beside that one hold a page to be losing and build the home page again
 (`test_a_card_leaves_out_a_losing_claim_wherever_the_claim_stands_in_the_cards_order`). A card may
-never be given a title that says its entries are strong, important or true unless its bar checks that.
+never be given a title that says its entries are important, relevant or true unless its bar checks that.
+
+**No card, list or label calls a belief or a reason strong** (the owner, January 2027, of "Short and strong reasons": "'Strong' means
+nothing. We have to break things down into 'True (logically valid or verified), important (has substantial costs or benefits), or
+relevant to important beliefs if it is an argument.'", and of the reason listed first there, "You would have to know the context"). A
+title says which test its entries pass and its bar checks that test. The two short cards are Short beliefs that test as true
+(`ahead()`) and Short reasons that test as true and relevant (`true_and_relevant()`): the relevance test is a Linkage above 0.50, at
+the two decimals a page shows, to a belief that lists a cost or a benefit (`relevant_to()`). **A reason on the home page or on
+`short.html` is shown with the belief it is a reason for or against** (`listed_under()`), the listing with the highest Linkage, because
+a reason read alone makes sense only to somebody who knows the debate. Important is not a bar of its own yet: nearly every cost and
+benefit is unpriced, so "substantial" cannot be read from the tables, and no title says important until one can. The words are still
+used elsewhere on the site ("the strongest argument each way" on `should.html`, "what is popular and what is strong"); the task list
+has the sweep.
 
 ### The label over a title opens the reasons for that kind of page
 

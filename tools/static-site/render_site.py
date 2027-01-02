@@ -4972,16 +4972,21 @@ def words(c, pid):
     return len(c.standalone(pid).split())
 
 def short_beliefs(c):
-    """The shortest beliefs among the strong ones: the top quarter of the best-beliefs list, counting only those that
-    are ahead on their own pages (ahead), shortest wording first and the higher Score first among equals. Short is the
-    order; strong is the bar, so a three-word belief nobody has argued for never makes the list, and neither does one
-    whose Score of +0.004 its page shows as +0.00."""
+    """The shortest beliefs among those that pass the truth test: the top quarter of the best-beliefs list, counting
+    only those that are ahead on their own pages (ahead), shortest wording first and the higher Score first among
+    equals. Short is the order; the truth test is the bar, so a three-word belief nobody has argued for never makes
+    the list, and neither does one whose Score of +0.004 its page shows as +0.00."""
     bs = best_beliefs(c)
-    strong = [b for b in bs[:max(3, len(bs) // 4)] if ahead(c, b)]
-    at = {b: i for i, b in enumerate(strong)}
-    return sorted(strong, key=lambda b: (words(c, b), at[b]))
+    true = [b for b in bs[:max(3, len(bs) // 4)] if ahead(c, b)]
+    at = {b: i for i, b in enumerate(true)}
+    return sorted(true, key=lambda b: (words(c, b), at[b]))
 
-# A list that calls its pages strong shows only pages that are ahead on their own numbers (the owner, December 2026,
+# No list calls a belief or a reason strong (the owner, January 2027: "'Strong' means nothing. We have to break things
+# down into 'True (logically valid or verified), important (has substantial costs or benefits), or relevant to important
+# beliefs if it is an argument.'"). A list says which test its pages pass, and its bar checks that test: true is ahead(),
+# relevant is relevant_to(). Important is not yet a bar of its own, because nearly every cost and benefit is unpriced,
+# so "substantial" cannot be read from the tables; the relevance test asks only that the belief lists a cost or benefit.
+# A list that says its pages pass the truth test shows only pages that are ahead on their own numbers (the owner, December 2026,
 # of a reason with a Score of -0.25 listed first under "Short reasons that carry weight": "We can't have stupid
 # arguments on the front of the page", and "The wording makes it sound like it is a strong belief"). That list took
 # every claim many pages lean on and left out whether the claim held up, so where a claim sat in the tables stood in
@@ -5005,7 +5010,7 @@ def behind(c, pid):
 
 def argued_down(c, pid):
     """A claim page with more filed against it than for it: a Score below zero. The home page lists none, on any card.
-    A belief is not a claim page: one that is behind is left off the cards that call their beliefs strong or highest
+    A belief is not a claim page: one that is behind is left off the cards that say their beliefs test as true or score highest
     (ahead, behind) and stays on the cards that say how much is argued or what kind of dispute it is, because 28 of
     the 65 beliefs over the engagement bar were behind when this was written and a contested belief is what those
     cards are for. The words at the foot of the home page say so."""
@@ -5016,45 +5021,87 @@ def is_reason(c, pid):
     return (c.kind(pid) == 'claim' and bool(c.rank.beliefs_reached(pid))
             and any(sec == 'argument' and col == 'claim_id' for _, sec, col in c.uses.get(pid, ())))
 
+RELEVANT = 0.5
+
+def relevant_to(c, pid):
+    """The relevance test for a reason, and the context a first-time reader needs to make sense of it (the owner, January
+    2027, of a reason about pardons shown alone on the home page: "You would have to know the context"): the belief the
+    reason is listed under, what it is listed as, and its Linkage there. A listing passes when the page is a belief that
+    lists a cost or a benefit and the Linkage, at the two decimals a page shows, is above RELEVANT. Of several, the
+    highest Linkage. None when no listing passes."""
+    idx = getattr(c, '_listed_as', None)
+    if idx is None: idx = c._listed_as = VW.supports_index(c)
+    best = None
+    for parent, label, d in idx.get(pid, ()):
+        if label not in ('reason to agree', 'reason to disagree') or c.kind(parent) != 'belief': continue
+        link = c.link_shown(d.get('link'))
+        if MARKET.shown(link) <= RELEVANT or not VW.cba_rows(c, parent): continue
+        if best is None or (link, -parent) > (best[2], -best[0]): best = (parent, label, link)
+    return best
+
+def true_and_relevant(c, pid):
+    """A reason that passes both tests a list of reasons names: true (ahead) and relevant (relevant_to)."""
+    return is_reason(c, pid) and ahead(c, pid) and relevant_to(c, pid) is not None
+
 def short_reasons(c):
-    """The shortest reasons among the strong ones: reasons beneath a belief that are ahead on their own pages (ahead),
-    the top quarter of those by Score, shortest wording first and the higher Score first among equals. Short is the
-    order and strength is the bar, as for short_beliefs. How much of the site rests on a reason is not part of the
-    bar: a reason can sit under many pages and be losing its own argument. The bar is a Score and not a count: every
+    """The shortest reasons among those that pass the truth test and the relevance test (true_and_relevant): the top
+    quarter of those by Score, shortest wording first and the higher Score first among equals. Short is the order and
+    the two tests are the bar, as for short_beliefs. How much of the site rests on a reason is not part of the
+    bar: a reason can sit under many pages and be losing its own argument. The cut is a Score and not a count: every
     reason whose page shows the Score of the last one in is in, because eight reasons once tied at the cut and the
     alphabet chose the three that made the list."""
-    up = sorted((p for p in c.specs if is_reason(c, p) and ahead(c, p)), key=lambda p: (-score_value(c, p), c.standalone(p)))
+    up = sorted((p for p in c.specs if true_and_relevant(c, p)), key=lambda p: (-score_value(c, p), c.standalone(p)))
     cut = max(3, len(up) // 4)
     bar = MARKET.shown(score_value(c, up[cut - 1])) if len(up) >= cut else None
-    strong = [p for p in up if MARKET.shown(score_value(c, p)) >= bar] if bar is not None else up
-    at = {p: i for i, p in enumerate(strong)}
-    return sorted(strong, key=lambda p: (words(c, p), at[p]))
+    top = [p for p in up if MARKET.shown(score_value(c, p)) >= bar] if bar is not None else up
+    at = {p: i for i, p in enumerate(top)}
+    return sorted(top, key=lambda p: (words(c, p), at[p]))
+
+def listed_under(c, pid):
+    """The line under a reason that says what it is a reason for or against."""
+    parent, label, _ = relevant_to(c, pid)
+    return f'A {label} with: <a href="p/{c.href(parent)}">{esc(c.standalone(parent))}</a>'
+
+def truth_words(c, pid):
+    """A page's truth score with the two parts it lies between, for a line under a claim."""
+    tp = VW.truth_parts(c, pid)
+    parts = [f'{name} {f2(tp[k])}' for k, name in (('validity', 'logical validity'), ('verification', 'verification')) if tp.get(k) is not None]
+    return f'Truth {f2(c.truth(pid))}' + (f' ({", ".join(parts)})' if parts else '')
+
+SHORT_TITLE = 'Short beliefs and reasons'
 
 SHORT_SHOWN = 50
 
-def short_table(c, rows, head, value):
-    o = [f'<table class="scored"><thead><tr><th class="rk">#</th><th>Claim</th><th>Words</th><th>{esc(head)}</th><th>Truth</th></tr></thead><tbody>']
+def short_table(c, rows, head, value, reasons=False):
+    link = '<th>Linkage</th>' if reasons else ''
+    o = [f'<table class="scored"><thead><tr><th class="rk">#</th><th>Claim</th><th>Words</th><th>{esc(head)}</th><th>Truth</th>{link}</tr></thead><tbody>']
     for i, p in enumerate(rows, 1):
-        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>{draft_mark(c, p)}</td>'
-                 f'<td>{words(c, p)}</td><td class="sc">{value(p)}</td><td>{f2(c.truth(p))}</td></tr>')
-    if not rows: o.append('<tr><td colspan="5" class="empty">Nothing clears the bar yet.</td></tr>')
+        under = f'<div class="src">{listed_under(c, p)}</div>' if reasons else ''
+        o.append(f'<tr><td class="rk">{i}</td><td class="t"><a href="p/{c.href(p)}">{esc(c.standalone(p))}</a>{draft_mark(c, p)}{under}</td>'
+                 f'<td>{words(c, p)}</td><td class="sc">{value(p)}</td><td>{f2(c.truth(p))}</td>'
+                 + (f'<td>{f2(relevant_to(c, p)[2])}</td>' if reasons else '') + '</tr>')
+    if not rows: o.append(f'<tr><td colspan="{6 if reasons else 5}" class="empty">Nothing clears the bar yet.</td></tr>')
     return ''.join(o) + '</tbody></table>'
 
 def render_short(c, title):
-    o = [root_head('Short and strong', [('Home', 'index.html'), ('Short and strong', '')], main_class='index')]
-    o.append('<p class="kind">Idea Stock Exchange</p><h1>Short and strong</h1>')
-    o.append(deck('Beliefs and reasons you can read in one breath that hold up on their own pages.', 'About these lists'))
+    o = [root_head(SHORT_TITLE, [('Home', 'index.html'), (SHORT_TITLE, '')], main_class='index')]
+    o.append(f'<p class="kind">Idea Stock Exchange</p><h1>{SHORT_TITLE}</h1>')
+    o.append(deck('Beliefs and reasons you can read in one breath that pass the truth test on their own pages.', 'About these lists'))
     bs, rs = short_beliefs(c), short_reasons(c)
     o.append(H_section_plain(EXPLAIN_BY['short'][0], anchor='beliefs')
              + short_table(c, bs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p)) + '</section>')
     o.append(H_section_plain(EXPLAIN_BY['shortreasons'][0], anchor='reasons')
-             + short_table(c, rs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p)) + '</section>')
+             + short_table(c, rs[:SHORT_SHOWN], 'Score', lambda p: score_text(c, p), reasons=True) + '</section>')
     o.append(about_foot([
         (EXPLAIN_BY['short'][0], esc(EXPLAIN_BY['short'][1]) + ' <a href="lists.html#short">How they are picked</a>.'),
         (EXPLAIN_BY['shortreasons'][0], esc(EXPLAIN_BY['shortreasons'][1]) + ' <a href="lists.html#shortreasons">How they are picked</a>.'),
-        ('The order, and the bar', 'Each list is ordered by how few words the claim takes. Only a claim with more filed for it than against it, '
-                                   'with a source somewhere beneath it and in the top quarter for strength, is on it at all.'),
-        ('Score', 'Everything filed for a claim less everything filed against it, as its own page counts it. One more good reason '
+        ('The order, and the tests', 'Each list is ordered by how few words the claim takes. A claim is on it only while it passes the truth test: '
+                                     'a truth score above 0.50, which takes a cited source somewhere beneath it, and more filed for it than against it. '
+                                     'A reason also has to pass the relevance test: a Linkage above 0.50 to a belief that lists a cost or a benefit.'),
+        ('Truth', 'From 0 to 1. It lies between logical validity, the argument-based score, and verification, the test-based score. '
+                  'A claim with no cited source beneath it reads 0.50.'),
+        ('Linkage', 'How far the reason, if true, bears on the belief named under it. It reads 1 until somebody files a reason that it does not.'),
+        ('Score', 'Everything filed for a claim less everything filed against it, as its own page counts it. One more sourced reason '
                   'against a claim lowers its Score, and a claim at zero or below leaves these lists. <a href="method.html#score">The rule</a>.')],
         heading='About these lists'))
     o.append(stamp(c) + FOOT)
@@ -5066,15 +5113,15 @@ EXPLAIN = [
      'Every reason, finding and prediction filed on a belief counts from the day it is posted. What it adds is its own truth score plus the Score of its own page, multiplied by its linkage (how strongly it bears on the belief), its importance and its uniqueness. A finding is then multiplied by the strength of its source, with no ceiling, so one review of many studies can outweigh every bare reason on the page. What is filed for the belief is added up, and what is filed against it is taken away. Each of those numbers is argued on a page of its own. Complete beliefs come before drafts. Where two Scores read the same, the belief more of the site rests on comes first.',
      'So the beliefs with the most standing behind them come first, and so that the order here is one a reader can check: the number in the list is the number on the page. A reason that does not hold up lowers this number once somebody argues against it on its own page.',
      'method.html#score'),
-    ('short', 'Short and strong beliefs',
-     'Beliefs you can read in one breath that are also among the best argued on the site.',
-     'Take the top quarter of the best-beliefs list and keep the beliefs whose own page shows a Score above zero and a truth score above 0.50, which takes a source somewhere beneath it. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the higher Score comes first. Length is the order, strength is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it.',
-     'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that hold up. It is also the quickest way in for a reader with five minutes.',
+    ('short', 'Short beliefs that test as true',
+     'Beliefs you can read in one breath that pass the truth test: a truth score above 0.50 and more filed for them than against them.',
+     'Take the top quarter of the list of highest scoring beliefs and keep the beliefs whose own page shows a Score above zero and a truth score above 0.50. A truth score lies between logical validity, the argument-based score, and verification, the test-based score, and a belief with no cited source anywhere beneath it reads 0.50, so passing takes a source. Order those by how many words the belief takes on its own page, fewest first; among beliefs of the same length, the higher Score comes first. Length is the order and the truth test is the entry bar, so a short belief nobody has argued for never appears, and neither does one with more filed against it than for it. The list does not say a belief is important: that takes costs or benefits with figures, and few are priced yet.',
+     'Because a claim short enough to remember is the one people repeat, and the most useful short claims to repeat are the ones that pass a test a reader can check. It is also the quickest way in for a reader with five minutes.',
      None),
-    ('shortreasons', 'Short and strong reasons',
-     'Reasons you can read in one breath that hold up on their own pages.',
-     'Take every claim that a page beneath a belief lists as a reason to agree or disagree. Keep the ones with more filed for them than against them: a Score above zero and a truth score above 0.50. A claim whose reasons cite nothing reads 0.50, so being here takes a source somewhere beneath it. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. How much of the site rests on a reason is left out of the bar. This list once used that as its bar and left strength out, and it showed a reason with a Score below zero first.',
-     'Because a short reason that holds up is the one worth repeating, and a reason that is losing on its own page should never be offered as a strong one. Nobody decides by hand which reasons are weak. A reason is here only while its own page says it is ahead, so the way to take a bad reason off this list is to post a good reason against it.',
+    ('shortreasons', 'Short reasons that test as true and relevant',
+     'Reasons you can read in one breath that pass the truth test on their own pages and the relevance test for the belief named under each.',
+     'Take every claim that a belief lists as a reason to agree or disagree. Keep the ones that pass the truth test: a Score above zero and a truth score above 0.50. A claim whose reasons cite nothing reads 0.50, so passing takes a source somewhere beneath it. Keep the ones that also pass the relevance test: a Linkage above 0.50 to a belief that lists at least one cost or benefit. A Linkage reads 1 until somebody files a reason that the claim does not bear on the belief, and one unanswered reason of that kind halves it. Of those, keep the top quarter by Score, along with every reason whose page shows the same Score as the last one in. Order them by how many words the claim takes on its own page, fewest first; among claims of the same length, the higher Score comes first. Each reason is shown with the belief it is a reason for or against, because a reason read alone often makes no sense. Where a reason is listed under several beliefs, the one with the highest Linkage is named. How much of the site rests on a reason is left out of the bar. This list once used that as its bar, and it showed a reason with a Score below zero first.',
+     'Because a short reason is the one worth repeating only if it is true and bears on a question that matters, and a reason that is losing on its own page should never be offered as a true one. Nobody decides by hand which reasons fail. A reason is here only while its own page says it is ahead, so the way to take a bad reason off this list is to post a sourced reason against it.',
      'method.html#score'),
     ('argued', 'Most argued over',
      'Beliefs with the most reasons for and against, counted at every level beneath them.',
@@ -5103,7 +5150,7 @@ EXPLAIN = [
      None),
     ('engagement', 'Engagement',
      'How much people have put into a page: the number of entries filed on it and on every page beneath it, plus the votes cast on it.',
-     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
+     'Every entry on the page counts one: a reason, a finding, a prediction, a criterion, a cost or benefit, an interest, and so on. So does every entry on each page beneath it, at every level, with each page counted once. The votes cast on the page are added. A page reaches the home page only when its Engagement score is in the top quarter of pages of its kind and at least ' + str(HOME_FLOOR) + ', so a claim with nothing argued beneath it is never shown there, however many beliefs rest on it. A claim page, such as a reason, a finding or a prediction filed under a belief, is not shown there on any card while its Score is below zero, which means more is filed against it than for it. A belief with a Score below zero is left off the two cards that say their beliefs test as true or score highest, Short beliefs that test as true and Highest scoring beliefs. It can still be listed under Most argued over, Hardest to resolve and the cards that list votes, which say how much has been argued, what kind of dispute it is or how people voted, and not which side is ahead. Visits are not counted: the site is a set of files with no visitor counter, and a count of visits would have to come from a service that records them.',
      'Because the home page should show pages a visitor can get into, not a bare sentence. Engagement measures attention and never worth: a page with a hundred weak reasons beneath it has a high Engagement score and can have a low truth score, and no score reads it.',
      None),
     ('relied', 'Most relied on',
@@ -5459,7 +5506,7 @@ def site_map(c):
     """Where everything is: every page at the top level of the site, in the groups a reader would look under."""
     groups = [
         ('Start', [('index.html', 'Home'), ('topics.html', 'Topics'), ('best.html', 'Highest scoring beliefs'),
-                   ('short.html', 'Short and strong')]),
+                   ('short.html', SHORT_TITLE)]),
         ('Lists of every belief', list(VIEWS) + list(RESOLVE_PARTS)),
         ('More lists', ([('should.html', SHOULD_TITLE)] if getattr(c, 'issues', None) else []) + [('contested.html', 'Most argued over'), ('moved.html', MOVED_TITLE), ('hardest.html', 'Hardest to resolve'), ('clash.html', CLASH_TITLE), ('onesided.html', ONESIDED_TITLE), ('relied.html', 'Most relied on'),
                         ('next.html', 'What to argue next'), ('predictions.html', 'Predictions'),
@@ -5989,7 +6036,7 @@ def render_reading(c, title):
 # line once said only "a claim only while its Score is not below zero" above a card that listed a belief at -0.75,
 # and a belief's own page calls it a kind of claim.
 HOME_RULE = ('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero. '
-             'A belief with a Score below zero is left off Short and strong beliefs and Highest scoring beliefs, and can be on the other cards.')
+             'A belief with a Score below zero is left off Short beliefs that test as true and Highest scoring beliefs, and can be on the other cards.')
 
 def home_rows(c, rows, n, bar=None):
     """The pages of a list that a home page card shows: the first n, in the list's own order, that clear the
@@ -6020,17 +6067,17 @@ def render_index(c, title):
         if rows: cards.append(make(rows))
 
     shorts = short_beliefs(c)
-    add(shorts, lambda rows: card('Short and strong beliefs', 'Readable in one breath and among the best argued here. Fewest words first; only beliefs from '
-                  'the top quarter of the best-beliefs list, with more filed for them than against them and a source beneath them, qualify.',
+    add(shorts, lambda rows: card(EXPLAIN_BY['short'][0], 'Readable in one breath. Each has a truth score above 0.50, which takes a cited source beneath it, '
+                  'and more filed for it than against it. Fewest words first.',
                   mini(c, rows, 'Words', lambda p: str(words(c, p)), 'short', what='Belief',
-                       note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
-                  see_all('short.html', len(shorts), 'short and strong beliefs'), 'short'))
+                       note=lambda p: f'{truth_words(c, p)}, Score {score_text(c, p)}'),
+                  see_all('short.html', len(shorts), 'short beliefs that test as true'), 'short'))
     shortr = short_reasons(c)
-    add(shortr, lambda rows: card('Short and strong reasons', 'Readable in one breath, with more filed for each than against it and a source beneath it. Fewest words first; only '
-                      'reasons from the top quarter by Score qualify.',
+    add(shortr, lambda rows: card(EXPLAIN_BY['shortreasons'][0], 'Readable in one breath. Each has a truth score above 0.50 on its own page and a Linkage above 0.50 to the '
+                      'belief named under it, which lists costs or benefits. Fewest words first.',
                       mini(c, rows, 'Words', lambda p: str(words(c, p)), 'shortreasons', what='Reason',
-                           note=lambda p: f'Score {score_text(c, p)}, truth score {f2(c.truth(p))}'),
-                      see_all('short.html#reasons', len(shortr), 'short and strong reasons'), 'shortreasons'))
+                           note=lambda p: f'{listed_under(c, p)}<br>Truth {f2(c.truth(p))}, Linkage {f2(relevant_to(c, p)[2])}, Score {score_text(c, p)}'),
+                      see_all('short.html#reasons', len(shortr), 'short reasons that test as true and relevant'), 'shortreasons'))
     search_at = len(cards)
     # a visitor who searched for a belief and did not find it is the one most likely to propose it, so the form is here
     cards.append(card('Search', '', SEARCH + add_form('', 'belief')))
