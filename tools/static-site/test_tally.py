@@ -1,6 +1,7 @@
 """The owner's starting rule (tally.py): count every reason until it is argued down, weigh pro against con, and let
 evidence outweigh any argument with no ceiling. Shown beside the truth score; nothing else reads it."""
 import re, os, shutil, sys, tempfile, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -30,6 +31,15 @@ def belief(*rows, extra_pages=()):
         pages.append(dict(key=k, kind='claim', text=f'The {word(i)} {word(i + 200)} {word(i + 400)} is one reason to plant a tree.', parent='b'))
         edges.append(dict(page='b', section=section, side=side, claim=k))
     return pages, edges
+
+
+# the kinds of page that count every reason filed on them from the day it is posted, until 1 February 2027 and from then
+BEFORE, LATER = ('linkage',), ('linkage', 'importance', 'uniqueness')
+
+
+def counting(kinds):
+    """The site with these kinds of page counting every reason filed on them (tally.FROM_THE_DAY)."""
+    return mock.patch.object(T, 'FROM_THE_DAY', kinds)
 
 
 class TestCountingEveryReason(unittest.TestCase):
@@ -325,36 +335,153 @@ class TestSimilarArgumentsAreGroupedAndTheBetterOneIsNamed(unittest.TestCase):
         self.assertEqual(filed.score(filed.tabs['b']), plain.score(plain.tabs['b']))
 
 
-class TestNoScoreReadsAReasonOnAnImportancePage(unittest.TestCase):
+class TestAReasonOnAnImportancePage(unittest.TestCase):
     """The respond page posts a reason that an argument matters more or less where it is listed, and intake files it on
     the argument's importance page, which shows it under Reasons It Matters More or Less. The first two on the site were
-    the owner's (December 2026: "It doesn't matter if it would reduce the use of public office for private gain"), and a
-    war listed them as what a Score rests on, which no Score does until importance reasons are counted."""
+    the owner's (December 2026: "It doesn't matter if it would reduce the use of public office for private gain"). Under
+    the rule in force until 1 February 2027 no score read them; from then each counts from the day it is posted. Both are
+    held here, each with its switch (tally.FROM_THE_DAY) set for the test."""
 
     MORE, LESS = 'Cooler pavement decides whether people walk in July.', 'Cooler pavement is a side issue beside the cost of planting.'
 
-    def build(self, reasons=True):
-        pages, edges = belief(('argument', 'agree'))
+    def build(self, more=1, less=1, interest=None, kinds=LATER, listed='argument', section='argument'):
+        """A belief with one reason (or one finding, or one work) that has an importance page."""
+        pages, edges = belief((listed, 'agree'))
         pages.append(dict(key='i', kind='importance', text='', parent='b', x='r0', y='b', rowkind='reason to agree'))
         edges[0]['imp'] = 'i'
-        if reasons:
-            pages += [dict(key='m', kind='claim', text=self.MORE, parent='i'), dict(key='n', kind='claim', text=self.LESS, parent='i')]
-            edges += [dict(page='i', section='argument', side='agree', claim='m'), dict(page='i', section='argument', side='disagree', claim='n')]
-        return corpus(pages, edges)
+        if interest:
+            pages += [dict(key='n', kind='interest', text='City residents want relief from summer heat.', parent='b', etype='statistics', erq='1', erp='100')]
+            edges.append(dict(page='i', section='interest_listing', claim='n'))
+        for n, side, text, key in ((more, 'agree', self.MORE, 'm'), (less, 'disagree', self.LESS, 'n_')):
+            for k in range(n):
+                pages.append(dict(key=f'{key}{k}', kind='claim', text=text if k == 0 else f'The {word(k + 900)} {word(k + 950)} decides how much this matters.', parent='i'))
+                edges.append(dict(page='i', section='argument', side=side, claim=f'{key}{k}'))
+        with counting(kinds): c = corpus(pages, edges); [c.stats(p) for p in c.specs]
+        return c
 
-    def test_each_reason_is_under_its_side_and_the_page_says_no_score_reads_it(self):
-        c = self.build(); h = RS.render_special(c, c.tabs['i'])
-        part = h[h.index(f'<span>{RS.MATTERS_TITLE}</span>'):]; part = part[:part.index('</section>')]
-        more, less = part.index('Reasons it matters more'), part.index('Reasons it matters less')
-        self.assertLess(more, part.index(self.MORE)); self.assertLess(part.index(self.MORE), less); self.assertLess(less, part.index(self.LESS))
-        self.assertIn('No score reads these yet', part)
+    def imp(self, c): return c.stats(c.tabs['b'])['rows']['agree'][0]['imp']
 
-    def test_no_number_reads_them_and_a_war_does_not_list_them(self):
-        with_, without = self.build(), self.build(reasons=False)
-        for c in (with_, without): self.assertEqual(c.stats(c.tabs['b'])['rows']['agree'][0]['imp'], RS.DEFIMP)
-        self.assertEqual(with_.score(with_.tabs['b']), without.score(without.tabs['b']))
-        self.assertEqual(with_.truth(with_.tabs['b']), without.truth(without.tabs['b']))
-        self.assertEqual(set(RS.rests_on(with_, 'b')), set(RS.rests_on(without, 'b')), 'a reason no Score reads is not what a Score rests on')
+    def test_each_reason_is_under_its_side_and_the_page_says_whether_a_score_reads_it(self):
+        for kinds, said in ((BEFORE, 'No score reads these yet'), (LATER, RS.MATTERS_COUNT)):
+            with counting(kinds):
+                c = self.build(kinds=kinds); h = RS.render_special(c, c.tabs['i'])
+            part = h[h.index(f'<span>{RS.MATTERS_TITLE}</span>'):]; part = part[:part.index('</section>')]
+            more, less = part.index('Reasons it matters more'), part.index('Reasons it matters less')
+            self.assertLess(more, part.index(self.MORE)); self.assertLess(part.index(self.MORE), less); self.assertLess(less, part.index(self.LESS))
+            self.assertIn(said, part)
+
+    def test_until_they_count_no_number_reads_them_and_a_war_does_not_list_them(self):
+        with counting(BEFORE):
+            with_, without = self.build(kinds=BEFORE), self.build(0, 0, kinds=BEFORE)
+            for c in (with_, without): self.assertEqual(self.imp(c), RS.DEFIMP)
+            self.assertEqual(with_.score(with_.tabs['b']), without.score(without.tabs['b']))
+            self.assertEqual(set(RS.rests_on(with_, 'b')), set(RS.rests_on(without, 'b')), 'a reason no Score reads is not what a Score rests on')
+
+    def test_from_the_day_they_count_each_moves_the_importance_and_a_war_lists_it(self):
+        with counting(LATER):
+            for more, less, want in ((0, 0, 0.5), (1, 0, 0.75), (0, 1, 0.25), (1, 1, 0.5), (2, 0, 5 / 6), (0, 2, 1 / 6)):
+                c = self.build(more, less); r = c.stats(c.tabs['b'])['rows']['agree'][0]
+                self.assertAlmostEqual(self.imp(c), want, msg=f'{more} more, {less} less')
+                self.assertAlmostEqual(c.score(c.tabs['b']), 0.5 * want, msg='the reason weighs its truth times its importance')
+                self.assertAlmostEqual(RS.score_value(c, c.tabs['i']), want, msg='the importance page heads with the number the reason reads')
+                self.assertAlmostEqual(r['imp'], RS.score_value(c, c.tabs['i']))
+            listed = set(RS.rests_on(self.build(1, 1), 'b'))
+            self.assertLessEqual({'m0', 'n_0'}, listed, 'a war leaves out a reason its Score reads')
+
+    def test_it_starts_where_the_most_valid_interest_puts_it(self):
+        with counting(LATER):
+            c = self.build(0, 0, interest=True); start = c.truth(c.tabs['i']); self.assertGreater(start, 0.55)
+            self.assertAlmostEqual(self.imp(c), start)
+            self.assertAlmostEqual(self.imp(self.build(0, 1, interest=True)), start / 2)
+            self.assertAlmostEqual(self.imp(self.build(1, 0, interest=True)), (1 + start) / 2)
+
+    def test_no_truth_score_moves(self):
+        plain, argued = self.build(0, 0), self.build(0, 2)
+        for key in ('b', 'i', 'r0'): self.assertEqual(plain.truth(plain.tabs[key]), argued.truth(argued.tabs[key]), key)
+        row = lambda c: c.stats(c.tabs['b'])['rows']['agree'][0]
+        self.assertEqual(row(plain)['score'], row(argued)['score'], 'what the reason adds to the truth score')
+
+    def test_a_works_importance_keeps_the_interests_alone(self):
+        """It is multiplied into no Score: the media truth score reads the page's truth, so its heading shows that."""
+        with counting(LATER):
+            c = self.build(0, 1, listed='media'); i = c.tabs['i']
+            self.assertFalse(c.from_the_day(i)); self.assertEqual(RS.rule_of(c, i)['id'], 'importance')
+            self.assertEqual(RS.score_value(c, i), c.truth(i)); self.assertIn('No score reads these yet', RS.render_special(c, i))
+            c = self.build(0, 1); self.assertEqual(RS.rule_of(c, c.tabs['i'])['id'], 'weighed')
+
+    def test_the_page_works_its_number_out(self):
+        with counting(LATER):
+            c = self.build(0, 1); page = RS.render_special(c, c.tabs['i'])
+            self.assertEqual(RS.score_text(c, c.tabs['i']), '25%')
+            self.assertIn('Weight for 0.00 · weight against 0.25 · being listed 0.25 · start 0.50 · importance score 0.25', page)
+            self.assertIn('(0.00 + 0.25 × 0.50) ÷ (0.00 + 0.25 + 0.25) = 25%', page)
+            self.assertIn('Truth score&apos;s reading</span> 0.50', page)
+            engine = RS.engine_table(RS.Html(c), c, c.tabs['i'])
+            self.assertRegex(engine, r'<td\b[^>]*>Importance score</td><td\b[^>]*>0\.25</td>')
+            j = RS.page_json(c, c.tabs['i'])
+            self.assertAlmostEqual(j['counting_every_reason']['importance'], 0.25); self.assertEqual(j['score']['rule'], 'weighed')
+
+
+class TestAUniquenessCountsEveryReasonFiledOnIt(unittest.TestCase):
+    """Whether two reasons make one point has no finding to settle it, so a page that waits for an argument read 1.00 with
+    "this repeats that" filed on it. From 1 February 2027 each reason counts from the day it is posted (tally.FROM_THE_DAY)."""
+
+    APART = ['Street trees lower summer temperatures on the pavement beneath them.', 'Shade from planted streets keeps a sidewalk cooler in July.']
+    ALIKE = ['Street trees lower summer temperatures on the pavement beneath them.', 'Street trees lower the summer temperatures on the pavement beneath them.']
+    REPEATS, NEW = 'Both reasons measure the same cooler sidewalk.', 'One reason is about walking and the other about heat stored overnight.'
+
+    def build(self, texts, repeats=0, new=0, page=True, kinds=LATER):
+        """Two reasons to agree, the second with a uniqueness page that compares it with the first."""
+        pages, edges = belief(('argument', 'agree'), ('argument', 'agree'))
+        for i, t in enumerate(texts): pages[1 + i]['text'] = t
+        if page:
+            pages.append(dict(key='u', kind='uniqueness', text='', parent='b', x='r1', y='r0')); edges[1]['uniq'] = 'u'
+            for n, side, text in ((repeats, 'disagree', self.REPEATS), (new, 'agree', self.NEW)):
+                if n: pages.append(dict(key=f'u{side}', kind='claim', text=text, parent='u')); edges.append(dict(page='u', section='argument', side=side, claim=f'u{side}'))
+        with counting(kinds): c = corpus(pages, edges); [c.stats(p) for p in c.specs]
+        return c
+
+    def uniq(self, c): return [r['uniq'] for r in c.stats(c.tabs['b'])['rows']['agree']]
+
+    def test_one_reason_that_it_repeats_another_halves_it(self):
+        with counting(LATER):
+            for repeats, new, want in ((0, 0, 1), (1, 0, 0.5), (0, 1, 1), (1, 1, 2 / 3)):
+                c = self.build(self.APART, repeats, new)
+                self.assertEqual([round(u, 9) for u in self.uniq(c)], [1, round(want, 9)])
+                self.assertAlmostEqual(RS.score_value(c, c.tabs['u']), want, msg='the page heads with the number the reason reads')
+                self.assertAlmostEqual(c.score(c.tabs['b']), 0.25 * (1 + want))
+
+    def test_until_it_counts_a_reason_nobody_has_argued_moves_nothing(self):
+        with counting(BEFORE):
+            c = self.build(self.APART, 1, kinds=BEFORE)
+            self.assertEqual(self.uniq(c), [1, 1]); self.assertEqual(RS.rule_of(c, c.tabs['u'])['id'], 'argued')
+
+    def test_no_truth_score_moves(self):
+        plain, argued = self.build(self.APART), self.build(self.APART, 1)
+        for key in ('b', 'u', 'r1'): self.assertEqual(plain.truth(plain.tabs[key]), argued.truth(argued.tabs[key]), key)
+
+    def test_reasons_worded_alike_share_the_worth_of_one_whatever_is_opened(self):
+        """Opening an empty page on one of them, or filing on it that it repeats the other, must never raise what the two add
+        together: until somebody files that it is a new point, the two are still one point."""
+        with counting(LATER):
+            shared = self.build(self.ALIKE, page=False); self.assertEqual(self.uniq(shared), [0.5, 0.5])
+            for repeats in (0, 1):
+                c = self.build(self.ALIKE, repeats)
+                self.assertLessEqual(c.score(c.tabs['b']), shared.score(shared.tabs['b']) + 1e-12, f'{repeats} filed')
+                self.assertAlmostEqual(RS.score_value(c, c.tabs['u']), self.uniq(c)[1], msg='one number on the page and on the line')
+            c = self.build(self.ALIKE, new=1)
+            self.assertEqual(self.uniq(c), [1, 1], 'somebody has filed that it is a new point, and nobody has answered')
+            self.assertAlmostEqual(RS.score_value(c, c.tabs['u']), 1)
+
+    def test_the_page_works_its_number_out_and_names_it_once(self):
+        with counting(LATER):
+            c = self.build(self.APART, 1); u = c.tabs['u']; page = RS.render_special(c, u)
+            self.assertIn('Weight for 0.00 · weight against 0.25 · being listed 0.25 · uniqueness score 0.50', page)
+            self.assertIn('(0.00 + 0.25 × 1.00) ÷ (0.00 + 0.25 + 0.25) = 50%', page)
+            self.assertRegex(RS.render_belief(c, c.tabs['b']), r'<a class="fa" href="u\.html"><span class="w"><abbr[^>]*>Uniqueness</abbr></span> [^\n]{0,40}?0\.50')
+            j = RS.page_json(c, u); self.assertAlmostEqual(j['counting_every_reason']['uniqueness'], 0.5); self.assertEqual(j['score']['rule'], 'uniqueness')
+            c = self.build(self.ALIKE); engine = RS.engine_table(RS.Html(c), c, c.tabs['u'])
+            self.assertRegex(engine, r'Reasons worded alike that share the worth of one</td><td\b[^>]*>2</td>')
 
 
 class TestALinkageCountsEveryReasonFiledOnIt(unittest.TestCase):

@@ -9,6 +9,7 @@ import render_site as RS
 import claim_types as CT
 import score_rules as SR
 import reading as GUIDE
+import tally
 
 TOPIC = [dict(key='t', name='Cities', parent='', definition='', scope='', axis='cities should plant trees')]
 PAGES = [dict(key='b', kind='belief', text='Cities should plant more street trees.', topic='t'),
@@ -60,6 +61,14 @@ class TestEveryKindOfDebateHasARule(unittest.TestCase):
             self.assertIn(SR.DEBATE_RULE[kid], SR.SCORE_RULES, kid)
             d = SR.debate(kid)
             self.assertTrue(d['name'] and d['asks'].endswith('?') and d['settles'], f'{kid} is not described in full')
+
+    def test_a_page_that_counts_every_reason_has_a_rule_of_its_own_for_it(self):
+        """Which kinds count is tally.FROM_THE_DAY. A kind that counts and names no rule would head its page by one it is not scored by."""
+        self.assertEqual(sorted(SR.COUNTED), ['importance', 'linkage', 'uniqueness'])
+        self.assertLessEqual(set(tally.FROM_THE_DAY), set(SR.COUNTED))
+        for kid, rid in SR.COUNTED.items():
+            self.assertEqual(SR.rule_for(kid, (kid,))['id'], rid); self.assertNotEqual(SR.rule_for(kid)['id'], rid, kid)
+            self.assertIn(rid, [x for x, r in SR.SCORE_RULES.items() if r in SR.rules((kid,))]); self.assertNotIn(SR.SCORE_RULES[rid], SR.rules(()))
 
     def test_every_rule_names_a_formula_and_a_page_that_explains_it(self):
         for rid, r in SR.SCORE_RULES.items():
@@ -128,7 +137,7 @@ class TestTheScore(unittest.TestCase):
             self.assertIn(f'Score <b>{RS.score_text(self.c, pid)}</b>', h1, key)
             for gone in ('Counting every reason', 'Truth score', '% for'): self.assertNotIn(gone, h1, key)
             # a belief or claim leads with a signed sum, never a percent; a factor page is a multiplier and keeps one
-            self.assertEqual('%</b>' in h1, SR.rule_for(RS.debate_of(self.c, pid)['id'])['id'] != 'count', key)
+            self.assertEqual('%</b>' in h1, RS.rule_of(self.c, pid)['id'] != 'count', key)
 
     def test_every_scored_page_has_one_panel_and_it_sits_after_the_arguments(self):
         """Nothing leads the arguments (Rule 1): a browser that cannot open a popover shows it at the foot."""
@@ -141,7 +150,7 @@ class TestTheScore(unittest.TestCase):
     def test_the_panel_names_the_kind_of_debate_and_the_rule_that_scores_it(self):
         for key, pid in self.scored():
             p, d = panel(self.html[key]), RS.debate_of(self.c, pid)
-            rule = SR.rule_for(d['id'])
+            rule = RS.rule_of(self.c, pid)
             self.assertIn(RS.esc(d['name']), labelled(p, 'Kind of debate'), key)
             self.assertIn(RS.esc(d['asks']), labelled(p, 'Kind of debate'), key)
             self.assertIn(RS.esc(rule['name']), labelled(p, 'Rule'), key)
@@ -178,7 +187,7 @@ class TestTheScore(unittest.TestCase):
     def test_the_score_is_what_the_rule_it_names_gives(self):
         c = self.c
         b, e, l, i = (c.tabs[k] for k in ('b', 'e', 'l', 'i'))
-        self.assertEqual(SR.rule_for(RS.debate_of(c, b)['id'])['id'], 'count')
+        self.assertEqual(RS.rule_of(c, b)['id'], 'count')
         t = c.stats(b)['tally']
         self.assertAlmostEqual(RS.score_value(c, b), t['weight_for'] - t['weight_against'])
         self.assertIsNone(c.stats(e)['tally']['share'])
@@ -232,7 +241,7 @@ class TestTheScore(unittest.TestCase):
         for key, pid in self.scored():
             v = RS.score_value(self.c, pid); d = RS.debate_of(self.c, pid)
             with open(os.path.join(self.out, 'p', key + '.json'), encoding='utf-8') as fh: j = json.load(fh)
-            want = {'value': round(v, 6), 'debate': d['id'], 'rule': SR.rule_for(d['id'])['id'], 'rule_name': SR.rule_for(d['id'])['name']}
+            want = {'value': round(v, 6), 'debate': d['id'], 'rule': RS.rule_of(self.c, pid)['id'], 'rule_name': RS.rule_of(self.c, pid)['name']}
             if self.c.kind(pid) in ('belief', 'claim'):
                 # the Score at the two decimals the page shows, rounded once from the Score itself and written as the page writes it
                 want['shown'] = RS.MARKET.shown(v)

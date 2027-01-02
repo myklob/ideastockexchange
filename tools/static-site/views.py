@@ -100,7 +100,7 @@ def supports(c, pid, index, DEFLINK=1, DEFIMP=0.5):
     for parent, label, d in index.get(pid, []):
         out.append(dict(page=parent, role=label,
                         link=c.link_shown(d.get('link')), link_page=d.get('link') if _is(d.get('link')) else None,
-                        imp=c.pg(d.get('imp'), DEFIMP), imp_page=d.get('imp') if _is(d.get('imp')) else None))
+                        imp=c.factor_shown(d.get('imp'), DEFIMP), imp_page=d.get('imp') if _is(d.get('imp')) else None))
     return out
 
 

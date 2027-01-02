@@ -343,9 +343,10 @@ def helping_argument(kind, e):
 
 
 # the cells of an entry that its page's numbers are worked out from, by kind of page (score_reference.Model._reads), so the
-# pages it rests on: the scorer refuses a loop through any of them, a linkage, importance or uniqueness page's included
+# pages it rests on: the scorer refuses a loop through any of them, a linkage, importance or uniqueness page's included.
+# A reason on an importance page is read by a Score alone (tally.FROM_THE_DAY), which would never come out of such a loop
 _ARGUED = ('claim', 'link', 'imp', 'uniq')
-READ_THROUGH = {'importance': {'interest_listing': ('claim', 'bearing')}, 'media': {'argument': _ARGUED, 'impact': _ARGUED},
+READ_THROUGH = {'importance': {'interest_listing': ('claim', 'bearing'), 'argument': _ARGUED}, 'media': {'argument': _ARGUED, 'impact': _ARGUED},
                 **{k: {'argument': _ARGUED} for k in ('linkage', 'uniqueness', 'equivalence', 'interest', 'driver')}}
 READ_ON_A_CLAIM = {'argument': _ARGUED, 'evidence': _ARGUED, 'prediction': _ARGUED, 'component': ('claim',)}
 

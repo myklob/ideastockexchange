@@ -1085,7 +1085,18 @@ name of the number, the value, one sentence, the page where it is argued) and ma
 build counts every Score a second time with the proposed number in place (`next_rule.trial`) and the bet line says what
 the Score would be. A change that is more than one number is tried on a branch and merged on the 1st. Mending a fault
 inside a month is still allowed, and `recount.py` (below) moves each pool's line by what the change did, so no pool is
-decided by it; say so to the owner when it happens. Nothing is proposed today.
+decided by it; say so to the owner when it happens.
+
+**Proposed for 1 February 2027: a reason on a uniqueness or importance page counts from the day it is posted**, as one on a
+linkage page does (from the owner's "we would need similar ways of saying the same thing and group other arguments" and "It
+doesn't matter if it would reduce"). `tally.FROM_THE_DAY` names the kinds of page that count so, linkage alone until then, and
+`next_rule.PROPOSED` holds the longer list. Both wordings of every page that explains it are written and chosen by that one
+name, `test_tally.py` holds both rules, and the task list has what to do on the day. One reason nobody has answered that an
+argument repeats another halves its Uniqueness; one that it is a side issue takes an Importance of 0.50 to 0.25, and one
+that it goes to the heart of the question to 0.75. Arguments worded nearly alike keep sharing the worth of one until somebody
+files that one is a new point, so that opening an empty page never raises a Score. No truth score reads any of it, and a
+work's importance, which no Score reads, keeps its interests alone. `Corpus.from_the_day` says which pages count;
+`integrity.READ_THROUGH` already refuses a loop through a reason on an importance page.
 
 **The bets are play money until a page is steady** (the owner, December 2026: "For now, we will only allow play money
 until we reach a certain level of stability", and of real money, "we only allowed betting on those beliefs that met
@@ -1680,10 +1691,10 @@ Page Is Used names up to three better arguments under each page that lists it as
 typed**: the day it went in, "would reduce" (0.62) stood as the better argument over the owner's own "removes an incentive" (0.25), because
 one has findings under it and the other nothing yet. Never reorder or relabel that by hand, and say so to the owner in plain words; what
 changes it is something filed for the argument, or against the other. His reasons that one argument is a side issue and another central
-are on their importance pages and move nothing until importance reasons are counted, which is a change to how Scores are counted and so
-goes in on the 1st of a month (task list). His were the first two reasons ever filed on an importance page, which shows them under
+are on their importance pages and move nothing until importance reasons are counted, which is proposed for 1 February 2027 (see How
+Scores are counted). His were the first two reasons ever filed on an importance page, which shows them under
 Reasons It Matters More or Less (`MATTERS_TITLE`, another session's work of the same day). `read_by_a_score` leaves a reason on an
-importance page out, so a war does not list one as having moved a Score: the test that holds a war to the pages the scorer reads
+importance page out until then, so a war does not list one as having moved a Score: the test that holds a war to the pages the scorer reads
 failed on them, and would have stopped the publish for whoever posted the first one. On the "should" page "would reduce" is now one reason to agree and not a premise.
 
 **A fault on a published page is fixed where it stands.** A sentence its source does not bear out is reworded to the source, and
