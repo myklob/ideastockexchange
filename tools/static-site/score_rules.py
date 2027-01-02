@@ -9,8 +9,8 @@ score_reference.py's importance branch.
 
 A kind of debate is a kind of claim from claim_types.py for a belief or a claim, and the page's own kind for a page that
 argues a factor of a reason (linkage, importance, uniqueness, equivalence, driver) or an interest. Giving a kind of debate
-a rule of its own is a line in DEBATE_RULE, and, if the rule is new, an entry in SCORE_RULES with a branch in
-render_site.score_value and render_site.score_here; the heading, the panel, the readout, the method page's table and the
+a rule of its own is a line in DEBATE_RULE (or COUNTED, for a page that argues a factor and counts every reason filed on
+it), and, if the rule is new, an entry in SCORE_RULES with a branch in render_site.score_value and render_site.score_here; the heading, the panel, the readout, the method page's table and the
 page's JSON all read these tables.
 
 A rule here chooses only which number a page leads with. What a page passes up to the truth score of the pages that use
@@ -54,14 +54,33 @@ SCORE_RULES = {
                             'important, and five it barely touches do not.',
                        short='The Score is the Validity × Linkage of the one interest that comes out highest, not the sum over all of them.',
                        formula='Score = the largest Validity × Linkage among the interests listed'),
+    'weighed': dict(name='Counting every reason on an importance', href='method.html#importance-counted',
+                    says='It starts at what the most valid interest at stake gives: how valid that interest is, argued on its own page, times '
+                         'how far the reason bears on it, or 50% with no interest listed. Being listed counts as one reason, not yet argued, that '
+                         'this start is right. Every reason filed on the importance page that it matters more or less counts beside that from the '
+                         'moment it is posted, and weighs what a reason weighs in any Score. So from a start of 50%, one reason that it goes to the heart of the '
+                         'question brings it to 75%, and one that it is a side issue to 25%. A reason loses weight only when somebody argues it down.',
+                    short='It starts at what the most valid interest at stake gives, or 50% with none, and every reason filed here that it matters more or less counts from the moment it is posted.',
+                    formula='Score = (weight for + listing × start) ÷ (weight for + weight against + listing), where start is the largest '
+                            'Validity × Linkage among the interests listed'),
+    'uniqueness': dict(name='Counting every reason on a uniqueness', href='method.html#uniqueness-counted',
+                       says='Listing a reason counts as one reason, not yet argued, that it is a new point. Every reason filed on the uniqueness '
+                            'page that it is or is not counts beside that from the moment it is posted, and weighs what a reason weighs in any Score. So a '
+                            'uniqueness nobody has questioned reads 100%, and one reason, not yet answered, that it repeats another halves it. A '
+                            'reason loses weight only when somebody argues it down. Where its wording is nearly that of other reasons beside it, it reads '
+                            'no more than an equal share of one reason until somebody files a reason that it is a new point.',
+                       short='Being listed counts as one reason that it is a new point, and every reason filed here counts beside it from the moment it is posted.',
+                       formula='Score = (weight for + listing × start) ÷ (weight for + weight against + listing)'),
 }
 
 # Every kind of claim (claim_types.KINDS) and every kind of page that argues a factor of a reason, with the rule that
-# scores it.
+# scores it. A page that argues a factor is scored by its line in COUNTED where every reason filed on it counts from the day
+# it is posted: which kinds do is tally.FROM_THE_DAY, and which pages of those kinds is Corpus.from_the_day.
 DEBATE_RULE = {'empirical': 'count', 'causal': 'count', 'predictive': 'count', 'comparative': 'count',
                'definitional': 'count', 'value': 'count', 'policy': 'count', 'legal': 'count',
-               'linkage': 'linkage', 'uniqueness': 'argued', 'equivalence': 'argued', 'driver': 'argued',
+               'linkage': 'argued', 'uniqueness': 'argued', 'equivalence': 'argued', 'driver': 'argued',
                'interest': 'argued', 'importance': 'importance'}
+COUNTED = {'linkage': 'linkage', 'importance': 'weighed', 'uniqueness': 'uniqueness'}
 # The question each factor page asks, in a reader's words. claim_types words them for whoever fills in a template, so
 # they speak of rows there; a reader on the page meets a reason.
 FACTOR_DEBATES = {
@@ -70,7 +89,7 @@ FACTOR_DEBATES = {
                             'missing step, the right side. Never whether either one is true; each has its own page for that.'),
     'importance': dict(name='Importance', asks='How much does the reason matter here?',
                        settles='The interests it bears on: how valid each interest is, argued on the interest&apos;s own page, and how far the '
-                               'reason bears on it.'),
+                               'reason bears on it. The reasons filed here that it matters more or less are argued beside them.'),
     'uniqueness': dict(name='Uniqueness', asks='Is the reason a new point?',
                        settles='Whether it rests on the same evidence, the same cause or the same route to the conclusion as another '
                                'reason on the same page.'),
@@ -88,9 +107,17 @@ def debate(kid):
     return dict(id=kid, name=d['name'], asks=d['asks'], settles=d['settles'], href=f'types.html#{kid}' if kid in CT.BY_ID else '')
 
 
-def rule_for(kid):
-    """The rule a kind of debate is scored by, as its SCORE_RULES entry with its id."""
-    return dict(SCORE_RULES[DEBATE_RULE[kid]], id=DEBATE_RULE[kid])
+def rule_for(kid, from_the_day=()):
+    """The rule a kind of debate is scored by, as its SCORE_RULES entry with its id. `from_the_day` is the kinds of page that
+    count every reason filed on them from the day it is posted."""
+    rid = COUNTED[kid] if kid in from_the_day else DEBATE_RULE[kid]
+    return dict(SCORE_RULES[rid], id=rid)
+
+
+def rules(from_the_day):
+    """Every rule in use, in order."""
+    used = {rule_for(kid, from_the_day)['id'] for kid in kinds()}
+    return [r for rid, r in SCORE_RULES.items() if rid in used]
 
 
 def kinds():

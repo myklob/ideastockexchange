@@ -1,10 +1,11 @@
 """Tests for next_rule.py: the change to how Scores are counted that is proposed for next month, tried beside the rule in force.
 
-Nothing is proposed today, so everything here runs on a proposal made up for the test."""
+The builds here run on a proposal made up for the test, so that what they check does not change with what is proposed."""
 import ast, datetime, glob, os, re, shutil, sys, tempfile, unittest
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claim_types as CT
+import ise_tables as IT
 import market as M
 import next_rule as N
 import tally
@@ -35,6 +36,8 @@ class TestTheMonth(unittest.TestCase):
             self.assertIsInstance(N.fault(bad), str, str(bad)[:60])
         problems = [N.fault(p) for p in N.PROPOSED]
         self.assertEqual(problems, [None] * len(N.PROPOSED))
+        pages = {p['key'] for p in IT.read_csv(os.path.join(HERE, 'content'))[0]}
+        for p in N.PROPOSED: self.assertIn(p['argued'], pages, 'a proposal names a page where it is argued, and there is none')
 
     def test_a_trial_puts_every_number_back(self):
         before = tally.BY_KIND
@@ -65,7 +68,7 @@ class TestAScoreUnderTheProposal(unittest.TestCase):
         with mock.patch.object(N, 'PROPOSED', [MADE_UP]):
             cls.late, _ = built_on('2027-01-20', cls.d, cls.outs[0])
             cls.early, _ = built_on('2027-01-10', cls.d, cls.outs[1])
-        cls.none, _ = built_on('2027-01-20', cls.d, cls.outs[2])
+        with mock.patch.object(N, 'PROPOSED', []): cls.none, _ = built_on('2027-01-20', cls.d, cls.outs[2])
 
     @classmethod
     def tearDownClass(cls):

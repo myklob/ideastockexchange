@@ -4,10 +4,12 @@
 This file holds the rule itself on small tables and small sites, where every case can be built. test_render.py's
 TestNothingIsShownWhereNothingIsFiled reads the blanks on every page of the published tables."""
 import html as htmlmod, os, random, re, shutil, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import evidence as EV
 import ise_tables as IT
+import tally as TALLY
 
 
 def words(cell): return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', cell))).strip()
@@ -1286,6 +1288,7 @@ class WhichPartsAPageShows(OneBelief, unittest.TestCase):
             self.assertEqual(broken, [], kind); n += 1
         self.assertEqual(n, 9)
 
+    @mock.patch.object(TALLY, 'FROM_THE_DAY', ('linkage',))
     def test_reasons_that_something_matters_are_on_the_page_that_argues_it_and_move_nothing(self):
         """Every answer to "How much does it matter here?" was filed on the importance page and shown nowhere."""
         import vocab as V
@@ -1648,7 +1651,7 @@ class WhatAThirdReadFound(OneBelief, unittest.TestCase):
         why, stake = dict(page='m', section='argument', side='agree', text='Heat kills.'), dict(page='m', section='interest_listing', claim='i')
         for extra, there in (([why], False), ([why, stake], True)):
             c = self.site([*base, *extra], pages); h = self.RS.finish(self.RS.render_special(c, c.tabs['m'])); h = words(h[:h.index('id="contribute"')])
-            self.assertEqual(('largest Effective' in h, 'Heat kills.' in h, 'No score reads these yet' in h), (there, True, True))
+            self.assertEqual(('largest Effective' in h, 'Heat kills.' in h, (self.RS.MATTERS_COUNT if 'importance' in TALLY.FROM_THE_DAY else 'No score reads these yet') in h), (there, True, True))
 
     def test_an_interest_at_stake_filed_in_words_is_on_the_page(self):
         pages = [dict(key='r', kind='claim', text='Shade cools a street.', parent='b'), dict(key='m', kind='importance', x='r', y='b', parent='b'), dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b')]
@@ -1774,7 +1777,7 @@ class WhatAFourthReadFound(OneBelief, unittest.TestCase):
                 line = {words(k): words(v) for k, v in re.findall(r'<td class="t">(Interests listed|At least one interest)</td><td class="sc">(.*?)</td>', h)}
                 self.assertEqual(line, {'Interests listed': str(n), 'At least one interest': 'yes' if n else 'no'})
                 h = words(h); self.assertEqual(f'Interests listed {n} of 5' in h, n > 0); self.assertNotIn('No interest is listed', h)
-                self.assertEqual(('until an interest with a page of its own is listed' in h, 'No interest with a page of its own is listed yet' in h, 'The most valid at stake is' in h), (starts, starts, not starts)); self.assertIn(said, h)
+                self.assertEqual((starts if 'importance' in TALLY.FROM_THE_DAY else 'until an interest with a page of its own is listed' in h, 'No interest with a page of its own is listed yet' in h, 'The most valid at stake is' in h), (starts, starts, not starts)); self.assertIn(said, h)
 
     def test_the_lists_of_conflicts_count_an_interest_filed_in_words_or_on_no_side(self):
         paged = [dict(key='i', kind='interest', text='Renters want a cooler street.', parent='b')]

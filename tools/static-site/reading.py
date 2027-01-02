@@ -17,6 +17,7 @@ from publish import CORE_BAR
 from similarity import MERGE as SAME_WORDS
 import html, re
 from itertools import zip_longest
+import tally as TALLY
 import wars as WARS
 
 from build_subpages import EQUIV_BANDS, KINDS, meanings
@@ -24,6 +25,8 @@ from build_subpages import EQUIV_BANDS, KINDS, meanings
 PAGE = 'reading.html'
 LINK_TEXT = 'How to read this'
 ROW_RULE = 'sign x (2 x Truth - 1) x Confidence x Linkage x Importance x Uniqueness'
+# whether a page that argues an importance or a uniqueness counts every reason filed on it from the day it is posted
+IMP_COUNTS, UNIQ_COUNTS = (k in TALLY.FROM_THE_DAY for k in ('importance', 'uniqueness'))
 COUNT_RULE = '(Truth + Argument score) x Linkage x Importance x Uniqueness'
 STAKE_RULE = 'Confidence x Linkage x Importance x Uniqueness x (1 - |2 x Truth - 1|)'
 MERGE = EQUIV_BANDS[0][0]
@@ -113,7 +116,10 @@ ENGINE_LINES = {
     'Share for, counting every reason': 'The weights with nothing read from beneath them, as a share: (for + weight x starting point) / '
                                         '(for + against + weight). Kept to compare with the truth score, and read by no other number',
     'Interests listed': 'Interests in the table above',
-    'Importance score': 'The largest Validity x Linkage above, or the neutral constant when no interest with a page of its own is listed',
+    'Importance score': ('(weight for + being listed x starting point) / (weight for + weight against + being listed), the starting point being '
+                         'the largest Validity x Linkage above, or the neutral constant when no interest with a page of its own is listed. '
+                         'Where the table has no Being listed line, as on a work\'s importance, it is that starting point' if IMP_COUNTS else
+                         'The largest Validity x Linkage above, or the neutral constant when no interest with a page of its own is listed'),
     'Weight for': 'The Total scores of the reasons to agree, added',
     'Weight against': 'The Total scores of the reasons to disagree, added',
     'Being listed': 'What one reason nobody has argued yet weighs: listing X under Y counts as one',
@@ -127,11 +133,14 @@ ENGINE_LINES = {
     'Argued reasons to agree, total': 'The agree side added up, counting a reason only once something stands behind it',
     'Argued reasons to disagree, total': 'The disagree side added up, counted the same way',
     'Truth score\'s reading': '(argued reasons to agree + weight x starting point) / (argued reasons to agree and disagree + weight): what a '
-                              'truth score multiplies X by',
+                              'truth score multiplies X by' + ('. On an importance page it is the largest Validity x Linkage above, or the neutral constant' if IMP_COUNTS else ''),
     'Reasons to agree, total': 'The agree side added up',
     'Reasons to disagree, total': 'The disagree side added up',
     **{f'{name} score': '(reasons to agree + weight x starting point) / (reasons to agree and disagree + weight)'
        for name in ('Uniqueness', 'Equivalence', 'Driver', 'Validity', 'Quality')},
+    **({'Uniqueness score': '(weight for + being listed x starting point) / (weight for + weight against + being listed), and no higher than an '
+                            'equal share of one reason while its wording is nearly that of other reasons beside it and nobody has filed a '
+                            'reason that it is a new point'} if UNIQ_COUNTS else {}),
     'Influence score': 'The same rule applied to the Influence Arguments table',
     'Media truth score': 'How well what the work backs holds up: carried truth x linkage, added over the beliefs that cite it, divided by '
                          'the sum of linkage',
@@ -264,7 +273,8 @@ def sections(min_voters=3, signin=False):
             'Linkage is the argument-to-conclusion linkage, how far the reason bears on this belief, and Importance is how '
             'much it matters to it. Both belong to this page alone: the same reason has separate ones on every other belief that lists it, so a low linkage '
             'says only that it bears little on this question. Reasons on one side worded nearly alike share '
-            'one reason&rsquo;s worth: two count half each and three a third each, until a uniqueness page argues otherwise. Reasons that '
+            'one reason&rsquo;s worth: two count half each and three a third each, until '
+            + ('somebody files a reason that they are different points. ' if UNIQ_COUNTS else 'a uniqueness page argues otherwise. ') + 'Reasons that '
             'make one point in different words each count in full until somebody argues that overlap. The '
             'line under the tables gives the weight of each factor for this kind of question; each is 1 until it is tuned. '
             '<strong>Necessary helping arguments</strong>, where a reason has them, are the claims that have to be true before the reason '
@@ -723,12 +733,15 @@ OTHER_MORE = {
                 'arguments of their own, each on the linkage page where that step is argued.'],
     'importance': ['A click on Importance under a reason opens its importance page. Where nobody has argued one yet, it opens '
                    'a page that asks how much it would matter to the belief, with both claims filled in, and each kind of answer there is a link that posts it.',
-                   'Interests at stake sets the number: each interest it lists has a Validity, argued on the interest&rsquo;s own page, and a Linkage, '
+                   f'Interests at stake {"sets where the number starts" if IMP_COUNTS else "sets the number"}: each interest it lists has a Validity, argued on the interest&rsquo;s own page, and a Linkage, '
                    'how far the reason speaks to it. Reasons It Matters More or Less holds what readers say of its size: how many people it '
-                   'touches, how long it lasts, whether it can be undone, whether it goes to the heart of the question. No score reads those yet.',
+                   'touches, how long it lasts, whether it can be undone, whether it goes to the heart of the question. '
+                   + ('Each of those counts from the moment it is posted, in a Score: from a start of 50%, one reason nobody has answered that it is central '
+                      'brings the importance to 75%, and one that it is a side issue to 25%. A truth score reads the interests alone, and the '
+                      'Score on the heading opens both.' if IMP_COUNTS else 'No score reads those yet.'),
                    'One interest page serves every reason that speaks to it, so nobody argues importance twice. To dispute an importance, argue '
                    'on the interest&rsquo;s own page that it is less valid, or on the listing&rsquo;s linkage page that the reason does not '
-                   'speak to it.'],
+                   f'speak to it{", or file here that it matters less than it looks" if IMP_COUNTS else ""}.'],
     'interest': ['Validity is the page&rsquo;s truth score: how legitimate the interest is in general, on its own, whoever holds it and '
                  'however much power they have. How much it drives a position is a different number, argued on a driver page.',
                  'Five things about an interest are typed, and no score reads them: the value it serves and how it would be measured, which '
@@ -740,6 +753,11 @@ OTHER_MORE = {
     'uniqueness': ['The page that lists X multiplies what X adds by this score, and Z keeps all of its own, so the discount falls on the later '
                    'of the two. If X and Z are about 90 percent the same, X adds about 10 percent of what it would add alone. The reasons on '
                    'this page decide that percentage.',
+                   *(['Being listed counts as one reason, not yet argued, that X is a new point, and every reason filed here counts beside that '
+                      'from the moment it is posted. So a uniqueness nobody has questioned reads 100%, one reason nobody has answered that X repeats Z '
+                      'halves it, and a reason that X is a new point raises it again. While the wording of X is nearly that of other reasons '
+                      'beside it, it reads no more than an equal share of one reason, until somebody files a reason here that it is a new point. '
+                      'A truth score counts a reason filed here only once something stands behind it, and the Score on the heading opens both.'] if UNIQ_COUNTS else []),
                    '<h3 class="sub" id="uniqueness-sayings">Other Ways of Saying It</h3>',
                    'A click on Uniqueness under a reason opens the claims that say much the same thing, sorted by how much they '
                    'cover. <strong>Upstream</strong> claims are more general: they say less, so they are true in more cases. '
@@ -904,6 +922,7 @@ def label_table(patterns, note):
 
 def exact_for(kind):
     "The method page's account of the rule a kind of page is scored by, as (words, site-relative target)."
+    if kind == 'uniqueness' and UNIQ_COUNTS: return ('How a uniqueness is counted', 'method.html#uniqueness-counted')
     return EXACT_FOR.get(kind, FORMULA)
 
 

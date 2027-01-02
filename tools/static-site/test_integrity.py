@@ -333,7 +333,9 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         listed = dict(page='a', section='argument', side='agree', claim='b', link='l', imp='m', uniq='u'); at_stake = dict(page='m', section='interest_listing', claim='i', bearing='n')
         influence, quality = (dict(page='w', section=s, side='agree', claim=k) for s, k in (('impact', 'q'), ('argument', 'g')))
         reads = lambda key, section='argument', claim='a': dict(page=key, section=section, side='agree', claim=claim)
-        for back, loop in ((reads('b'), True), (reads('b', 'evidence'), True), (reads('b', 'prediction'), True), (reads('l'), True), (reads('m'), False), (reads('u'), True), (reads('i'), True), (reads('n'), True),
+        # a reason on an importance page is read by a Score and by no truth score, so the scorer never meets that loop and the check has to
+        SCORE = 'a Score alone'
+        for back, loop in ((reads('b'), True), (reads('b', 'evidence'), True), (reads('b', 'prediction'), True), (reads('l'), True), (reads('m'), SCORE), (reads('u'), True), (reads('i'), True), (reads('n'), True),
                            (dict(page='b', section='component', claim='a', extra='lb: Y'), True), (reads('i', 'evidence'), False), (reads('b', 'falsify'), False),
                            (reads('q', claim='w'), True), (reads('g', claim='w'), True), (reads('b', claim='w'), False), (reads('a', 'media', claim='w'), False)):
             with self.subTest(back['page'], section=back['section'], claim=back['claim']):
@@ -345,7 +347,7 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
                         for pid in c.specs: c.truth(pid)
                     except SR.CircularSupport: refused = True
                 finally: shutil.rmtree(folder, ignore_errors=True)
-                self.assertEqual(refused, loop, 'the scorer'); self.assertEqual(bool(self.ig.cycles_in_tables(base, edges)), loop, 'the check over the tables')
+                self.assertEqual(refused, loop is True, 'the scorer'); self.assertEqual(bool(self.ig.cycles_in_tables(base, edges)), bool(loop), 'the check over the tables')
 
     def test_the_check_follows_what_the_scorer_reads_on_every_published_page(self):
         import ise_tables as IT, render_site as RS
@@ -353,9 +355,11 @@ class TestTheCycleCheckThatRunsBeforeTheBuild(unittest.TestCase):
         for e in edges: on.setdefault(e['page'], []).append(e)
         c = RS.Corpus(content, 'x'); model, checked = c.model, 0
         for p in pages:
-            # a component is followed whether or not it is typed as load-bearing, and only one that is holds its page down
+            # a component is followed whether or not it is typed as load-bearing, and only one that is holds its page down; a helping
+            # argument and a reason on an importance page are read by a Score and by no truth score
             follows = {k for e in on.get(p['key'], ()) for k in self.ig.read_through(p['kind'], e) if k in keys}
             spare = {e['claim'] for e in on.get(p['key'], ()) if e['section'] in ('component', 'assumption') and e.get('claim')} | {e['link'] for e in on.get(p['key'], ()) if e['section'] == 'assumption' and e.get('link')}
+            if p['kind'] == 'importance': spare |= {e[x] for e in on.get(p['key'], ()) if e['section'] == 'argument' for x in ('claim', 'link', 'imp', 'uniq') if e.get(x)}
             reads = {c.key[k] for k in model._reads(c.tabs[p['key']])}
             self.assertLessEqual(reads, follows, p['key']); self.assertLessEqual(follows - reads, spare, p['key']); checked += bool(reads)
         self.assertGreater(checked, 1000)

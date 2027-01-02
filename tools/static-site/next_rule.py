@@ -24,7 +24,10 @@ import contextlib, datetime, sys
 BETA = 15       # the day of a month from which the proposal for the next one is shown
 LOCK = 25       # the day after which it is not changed
 COLS = ('month', 'module', 'name', 'value', 'says', 'argued')
-PROPOSED = []
+PROPOSED = [
+    dict(month='2027-02', module='tally', name='FROM_THE_DAY', value=('linkage', 'importance', 'uniqueness'), argued='most-important-change-kialo-make',
+         says='A reason that two arguments make the same point, or that one matters more or less, counts from the day it is posted, as a reason about a linkage already does.'),
+]
 
 
 def month_after(today):

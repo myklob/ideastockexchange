@@ -54,6 +54,13 @@ FACTORS = ('validity', 'verification', 'linkage', 'importance', 'uniqueness')
 NEUTRAL = {f: 1.0 for f in FACTORS}
 BY_KIND = {}
 
+# The pages that argue a factor of a reason and count every reason filed on them from the day it is posted (linkage,
+# below): the kinds of page, 'linkage', 'importance' and 'uniqueness'. On a kind left out, a reason moves the factor only
+# once something stands behind it, which for a question of logic or of size is rarely: of the nine uniqueness pages with a
+# reason filed by December 2026, seven still read 1.00. Adding a kind changes how Scores are counted, so it is done on
+# the 1st of a month (next_rule.py).
+FROM_THE_DAY = ('linkage',)
+
 
 def factor_weights(kind=None):
     """The five weights for a kind of question: the neutral ones, with whatever BY_KIND sets for that kind."""
@@ -144,7 +151,11 @@ def linkage(rows, specs, ids, start=1.0, listing=0.25, fw=None):
 
     The same count, over a claim page's reasons, findings and predictions with a start of 1, is how far a necessary
     helping argument has held up (Corpus.stats, 'standing'): 1 until somebody questions it, halved by one unanswered
-    objection. The linkage that needs it can read no higher (held)."""
+    objection. The linkage that needs it can read no higher (held).
+
+    It is also the count of a uniqueness page, from a start of 1, and of an importance page, from what its most valid
+    interest gives or 0.50 with none, once FROM_THE_DAY names them: one unanswered reason that a point repeats another
+    halves it, one that it is a side issue takes an importance of 0.50 to 0.25, and one that it is central to 0.75."""
     rw = row_weights(rows, specs, ids, fw)
     w_for = w_against = 0.0
     for (reason_keys, finding_key), filed_for in zip(SIDES, (True, False)):

@@ -137,6 +137,7 @@ class Corpus:
                     self.uses.setdefault(e[col], []).append((e['page_id'], e['section'], col))
                     self.reads.setdefault(e['page_id'], set()).add(e[col])
         self._stats = {}
+        self._counts, self._from_day = {}, {}   # a page that argues a factor: its reasons counted, and whether they all are
         self.votes = {}         # key -> counts from content/votes.csv, set by build(); shown, never scored
         self.engaged = Engagement(self)       # how much is filed beneath a page: what the home page may show, and no score
         self.stakes = []        # play-money stakes from content/stakes.csv, set by build(); shown, never scored
@@ -319,18 +320,37 @@ class Corpus:
         """A belief or claim page's Score: the net of everything filed on it, signed and open ended."""
         return self.stats(pid)['score']
 
+    def from_the_day(self, fid):
+        """Whether a page that argues a factor of an entry counts every reason filed on it from the day it is posted
+        (tally.FROM_THE_DAY). It does where a Score multiplies by it. An importance or uniqueness page has no cell saying
+        what kind of entry it is about, as a linkage page does, so the listings that name it say so: a reason, a finding or a
+        prediction, on a page that counts every reason itself. A work's importance is read by no Score and keeps its truth."""
+        if not is_page(fid) or self.kind(fid) not in TALLY.FROM_THE_DAY: return False
+        if self.kind(fid) == 'linkage': return (self.specs[fid].get('typ') or '') not in ('Interest', 'Media')
+        if fid not in self._from_day:
+            self._from_day[fid] = False         # a loop of pages that argue each other is refused by the pre-publish check
+            self._from_day[fid] = all(section in ('argument', 'evidence', 'prediction')
+                                      and (self.kind(u) in ('belief', 'claim') or self.from_the_day(u))
+                                      for u, section, col in self.uses.get(fid, ()) if col in ('imp_id', 'uniq_id'))
+        return self._from_day[fid]
+
+    def factor_shown(self, fid, start):
+        """A row's linkage, importance or uniqueness as a Score reads it and a page that counts every reason shows it: the
+        Score of the page that argues it where that page counts every reason, else its truth, or the labelled start where
+        there is no page."""
+        return self.stats(fid)['score'] if self.from_the_day(fid) else self.pg(fid, start)
+
     def link_counts(self, lid):
         """Whether a linkage page's Score counts every reason filed on it (tally.linkage). It does where the linkage is
         a reason's, a finding's or a prediction's to the claim it is filed under, which is the number a Score
         multiplies by. A work's linkage to a belief and a reason's to an interest are read by the media truth score
         and the importance rule, which count a reason once it is argued; those two keep that rule, so that one number
         has one name on every page."""
-        return is_page(lid) and self.kind(lid) == 'linkage' and (self.specs[lid].get('typ') or '') not in ('Interest', 'Media')
+        return is_page(lid) and self.kind(lid) == 'linkage' and self.from_the_day(lid)
 
     def link_shown(self, lid):
-        """A row's linkage as a Score reads it and a page that counts every reason shows it: the linkage page's own
-        Score where it counts every reason, else its truth, or the labelled start where there is no page."""
-        return self.stats(lid)['score'] if self.link_counts(lid) else self.pg(lid, DEFLINK)
+        """A row's linkage as a Score reads it (factor_shown)."""
+        return self.factor_shown(lid, DEFLINK)
 
     def helping(self, lid):
         """The necessary helping arguments of the reason a linkage page is about: what has to be true for the reason,
@@ -364,7 +384,7 @@ class Corpus:
 
     def _counting(self, ids, rows):
         """What a Score reads on each row that the truth score does not, set on the rows in place: the listed claim's
-        own Score, its linkage with every reason on the linkage page counted, and its share of a point said more
+        own Score, each factor with every reason on the page that argues it counted, and its share of a point said more
         than once."""
         # what each listed claim brings with it: its own Score, the net of everything filed on its own page
         for sec in rows:
@@ -377,33 +397,18 @@ class Corpus:
                     r['parts'] = (m_['validity'], m_['w_validity'], m_['verification'], m_['w_verification'])
                 # the truth score keeps the linkage page's truth, which r['score'] was worked out from above
                 r['link_argued'] = r['link']
-                if self.link_counts(d.get('link')): r['link'] = self.link_shown(d['link'])
-        # Uniqueness is automatic until somebody argues it (the owner, December 2026: say the same thing two ways
-        # and each can add half its score, three ways a third). Reasons on one side whose wording is near
-        # identical (similarity.MERGE, the bar for "probably one page") share one reason's worth. A row with a
-        # uniqueness page keeps what that page says. The truth score does not read this: it has its own rule.
+                r['link'] = self.link_shown(d.get('link'))
+                r['imp'] = self.factor_shown(d.get('imp'), DEFIMP); r['uniq'] = self.factor_shown(d.get('uniq'), DEFUNIQ)
+        # Reasons on one side whose wording is near identical share one reason's worth until somebody argues that they
+        # are different points. A row with a uniqueness page reads that page, whose own number is held to the same share.
         for sec in ('agree', 'disagree'):
-            open_ = [i for i, d in enumerate(ids[sec]) if is_page(d.get('id')) and not is_page(d.get('uniq')) and rows[sec][i].get('stood', 1.0) > 0]
-            group = {i: i for i in open_}
-            def find(i):
-                while group[i] != i: i = group[i]
-                return i
-            for n_, i in enumerate(open_):
-                for j in open_[n_ + 1:]:
-                    a, b = ids[sec][i]['id'], ids[sec][j]['id']
-                    if a != b and self.sim.between(a, b) >= SIM.MERGE and not SIM.opposite(self.text(a), self.text(b)):
-                        group[find(j)] = find(i)
-            sizes = {}
-            for i in open_: sizes[find(i)] = sizes.get(find(i), 0) + 1
-            for i in open_:
-                if sizes[find(i)] > 1:
-                    rows[sec][i]['said'] = sizes[find(i)]; rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / sizes[find(i)]
+            alike = self._alike(ids[sec])
+            for i, group in alike.items():
+                if not is_page(ids[sec][i].get('uniq')):
+                    rows[sec][i]['said'] = len(group); rows[sec][i]['uniq'] = rows[sec][i]['uniq'] / len(group)
             # which arguments on this side are shown as one group: the ones whose wording put them in one group above,
             # and the two a uniqueness page is about where both are listed, whatever that page has come to say
-            same = {}
-            for i in open_:
-                for j in open_:
-                    if i != j and find(i) == find(j): same.setdefault(i, set()).add(j)
+            same = {i: {j for j in group if j != i} for i, group in alike.items()}
             at = {}
             for j, d in enumerate(ids[sec]):
                 if is_page(d.get('id')): at.setdefault(d['id'], j)
@@ -415,6 +420,60 @@ class Corpus:
                     if j is not None and ids[sec][j]['id'] != d['id']:
                         same.setdefault(i, set()).add(j); same.setdefault(j, set()).add(i)
             for i, js in same.items(): rows[sec][i]['same'] = sorted(js)
+
+    def _alike(self, listed):
+        """{a reason's place on one side of a page: the places of every reason there worded nearly as it is, its own among
+        them}, for the reasons that share one reason's worth.
+
+        Uniqueness is automatic until somebody argues it (the owner, December 2026: say the same thing two ways and each
+        can add half its score, three ways a third). Reasons on one side whose wording is near identical
+        (similarity.MERGE, the bar for "probably one page") share the worth of one, and one that _told_apart says has been
+        argued to be a new point leaves its group. The truth score does not read this: it has its own rule."""
+        open_ = [i for i, d in enumerate(listed) if is_page(d.get('id')) and not self._told_apart(d.get('uniq'))
+                 and (not self.stands or self.stands(str(d.get('added') or '')) > 0)]
+        group = {i: i for i in open_}
+        def find(i):
+            while group[i] != i: i = group[i]
+            return i
+        for n_, i in enumerate(open_):
+            for j in open_[n_ + 1:]:
+                a, b = listed[i]['id'], listed[j]['id']
+                if a != b and self.sim.between(a, b) >= SIM.MERGE and not SIM.opposite(self.text(a), self.text(b)):
+                    group[find(j)] = find(i)
+        groups = {}
+        for i in open_: groups.setdefault(find(i), []).append(i)
+        return {i: g for g in groups.values() if len(g) > 1 for i in g}
+
+    def _told_apart(self, uid):
+        """Whether a uniqueness page takes its reason out of the group its wording puts it in. Where every reason filed there
+        counts from the day it is posted, it takes one that the reason is a new point: an empty page has argued nothing,
+        and a reason that it repeats another would otherwise have raised what the two add together."""
+        if not is_page(uid): return False
+        return not self.from_the_day(uid) or self._count(uid)[1]['weight_for'] > 0
+
+    def _worded_alike(self, uid):
+        """How many reasons on one side share the wording of the reason a uniqueness page is about, itself included: the
+        most on any page that lists it there, and 1 where none does or somebody has argued that it is a new point."""
+        n = 1
+        for u in sorted({u for u, section, col in self.uses.get(uid, ()) if col == 'uniq_id' and section == 'argument'}):
+            for listed in self.specs[u]['args'].values():
+                alike = self._alike(listed)
+                n = max([n] + [len(alike[i]) for i, d in enumerate(listed) if d.get('uniq') == uid and i in alike])
+        return n
+
+    def _count(self, fid):
+        """The reasons on a page that argues a factor, with what each weighs, and the number they come to (tally.linkage)
+        before anything holds it down: (rows, count)."""
+        if fid not in self._counts:
+            sp = self.specs[fid]; ids = {'agree': sp['args']['agree'], 'disagree': sp['args']['disagree']}
+            rows = {'agree': [self.row(d, 1) for d in ids['agree']], 'disagree': [self.row(d, -1) for d in ids['disagree']]}
+            self._counting(ids, rows)
+            for sec, ws in TALLY.row_weights(rows, self.specs, ids).items():
+                for r, (w, counted) in zip(rows[sec], ws): r['weight'], r['counted'] = w, counted
+            # an importance page starts at what its most valid interest gives, which is its truth, and any other where it starts
+            start = self.truth(fid) if self.kind(fid) == 'importance' else EV.prior(sp, K)['p0']
+            self._counts[fid] = rows, TALLY.linkage(rows, self.specs, ids, start, LISTING)
+        return self._counts[fid]
 
     # ---- everything a belief page's scorecard and engine show, mirroring the workbook's engine cells
     def stats(self, pid):
@@ -581,14 +640,12 @@ class Corpus:
             s['rows'] = {'agree': [self.row(d, 1) for d in A], 'disagree': [self.row(d, -1) for d in D]}
             s['nagree'], s['ndis'] = len(A), len(D)
             s['share'] = (s['pro'] / (s['pro'] + s['con'])) if s['pro'] + s['con'] > 0 else None
-            if self.link_counts(pid):
-                # the Score of a linkage a Score multiplies by: every reason filed here counts from the day it is posted
-                ids = {'agree': A, 'disagree': D}
-                self._counting(ids, s['rows'])
-                for sec, ws in TALLY.row_weights(s['rows'], self.specs, ids).items():
-                    for r, (w, counted) in zip(s['rows'][sec], ws): r['weight'], r['counted'] = w, counted
-                s['counted'] = TALLY.held(TALLY.linkage(s['rows'], self.specs, ids, EV.prior(sp, K)['p0'], LISTING),
-                                          [(d, self.limit(d)) for d in self.helping(pid)])
+            if self.from_the_day(pid):
+                # the Score of a factor a Score multiplies by: every reason filed here counts from the day it is posted
+                s['rows'], count = self._count(pid)
+                s['counted'] = TALLY.held(count, [(d, self.limit(d)) for d in self.helping(pid)])
+                alike = self._worded_alike(pid) if k == 'uniqueness' else 1
+                if DEFUNIQ / alike < s['counted']['value']: s['counted'].update(value=DEFUNIQ / alike, alike=alike)
                 s['score'] = s['counted']['value']
             if k == 'importance':
                 items = [(d, self.truth(d['id']), self.pg(d.get('addresses'), DEFLINK)) for d in sp.get('interests', []) if is_page(d.get('id'))]
@@ -1074,7 +1131,7 @@ def factor_line(H, c, d, r, results, lead='', counting=False, strength='', quest
     if counting and r.get('said', 1) > 1:
         n = r['said']
         rest = rest[:2] + (f'<span class="n" title="Worded nearly the same as {n - 1} other argument{"" if n == 2 else "s"} on this side, '
-                           f'so each counts 1/{n} until a uniqueness page argues otherwise">{f2(r["uniq"])}</span>',)
+                           f'so each counts 1/{n} until {new_point_said()}">{f2(r["uniq"])}</span>',)
     below = (f'<span class="n">{sf(r.get("below", 0.0))}</span>'
              if is_page(d.get('id')) and c.kind(d['id']) in ('belief', 'claim') else
              f'<span class="n c"{tip_attr(NO_PAGE["argument"])}>+0.00</span>')
@@ -1107,6 +1164,10 @@ def weighs_fact(r, question=False):
     """What a reason, finding or prediction weighs in a Score that counts every reason: the number its table is
     ranked by, and the one the Score's own working adds up."""
     return fact(TOTAL, f'<b class="sc">{f2(counted_weight(r))}</b>', tip=on_question(TOTAL_TIP) if question else TOTAL_TIP)
+
+def new_point_said():
+    """What lets a reason worded nearly as another count in full."""
+    return 'somebody argues on a uniqueness page that it is a new point' if 'uniqueness' in TALLY.FROM_THE_DAY else 'a uniqueness page argues otherwise'
 
 def strength_cell(sp):
     """A finding's Strength, 1 + ESIW x ERQ x ERP/100: how many times what a reason with the same four numbers weighs
@@ -2568,18 +2629,22 @@ def engine_table(H, c, pid):
         filed = s['pro'] + s['con'] > 0 or s.get('nagree', 0) + s.get('ndis', 0) > 0
         if k == 'importance':
             r('Interests listed', str(len(interests_listed(sp))))
-            r('Importance score', f2(s['truth']))
-        elif c.link_counts(pid):
+            if not c.from_the_day(pid): r('Importance score', f2(s['truth']))
+        if c.from_the_day(pid):
             # one number has one name: the linkage score is the one on the heading, and the truth score's reading of the
             # same page is named for what it is
             t = s['counted']
             if filed: r('Weight for', f2(t['weight_for'])); r('Weight against', f2(t['weight_against']))
             r('Being listed', f2(t['listing']))
             if t['helping']: r('Weakest necessary helping argument', f2(min(v for _, v in t['helping'])))
-            r('Linkage score', f2(t['value']))
-            if filed: r('Argued reasons to agree, total', f2(s['pro'])); r('Argued reasons to disagree, total', f2(s['con']))
-            starts(); r('Truth score\'s reading', f2(s['truth']))
-        else:
+            if t.get('alike'): r('Reasons worded alike that share the worth of one', str(t['alike']))
+            r(f'{lab} score', f2(t['value']))
+            if k == 'importance': r('Starting point', f2(t['start']))
+            else:
+                if filed: r('Argued reasons to agree, total', f2(s['pro'])); r('Argued reasons to disagree, total', f2(s['con']))
+                starts()
+            r('Truth score\'s reading', f2(s['truth']))
+        elif k != 'importance':
             if filed: r('Reasons to agree, total', f2(s['pro'])); r('Reasons to disagree, total', f2(s['con']))
             starts(); r('Validity score' if k == 'interest' else f'{lab} score', f2(s['truth']))
         if k == 'media':
@@ -2682,6 +2747,8 @@ def reasons_n(n): return f'{n} reason{"" if n == 1 else "s"}'
 # heading links. Equivalence keeps its own line, which is short enough already.
 # the reasons on an importance page: whether the row matters more or less than it looks
 MATTERS_TITLE = 'Reasons It Matters More or Less'
+MATTERS_COUNT = 'Each counts from the day it is posted, beside where the importance starts.'
+STARTS_CAP = 'Effective = Validity x Linkage; the reason’s importance starts at the largest Effective.'
 SPECIAL_CAP = {
     'linkage': 'Every reason here is about whether X bears on Y, never about whether X or Y is true.',
     'importance': 'Effective = Validity x Linkage; the reason’s importance is the largest Effective.',
@@ -2766,8 +2833,8 @@ def render_special(c, pid):
     t = s['truth']; kv = c.conf.of(pid)
     o.append('</section>')
     # the argued table(s)
-    # a linkage a Score multiplies by counts every reason filed on it, so its reasons show what they weigh in that count
-    counting = rule_of(c, pid)['id'] == 'linkage'
+    # a factor a Score multiplies by counts every reason filed on it, so its reasons show what they weigh in that count
+    counting = c.from_the_day(pid); helps = counting and k == 'linkage'
     def pat_table(specs_rows, side_rows, pats):
         order = weight_order(side_rows) if counting else side_order(side_rows)
         out = ['<table class="scored flat"><tbody>']
@@ -2780,8 +2847,15 @@ def render_special(c, pid):
                           factor_line(H, c, d, r, score_fact(r["score"]))) + f'{vl}</td></tr>')
         if not specs_rows: return ''
         return ''.join(out) + '</tbody></table>'
+    def weights_line():
+        """What the reasons on a page that counts every one of them add up to, under the two tables."""
+        n = s['counted']
+        why = 'a necessary helping argument' if n['held_by'] else 'its wording' if n.get('alike') else ''
+        return (f'<p class="tot">Weight for {f2(n["weight_for"])} · weight against {f2(n["weight_against"])} · being listed {f2(n["listing"])} · '
+                + (f'start {f2(n["start"])} · ' if k == 'importance' else '') + f'{KD["label"].lower()} score {f2(n["unheld"])}'
+                + (f', held to {f2(s["score"])} by {why}' if why else '') + '</p>')
     if k == 'importance':
-        o.append(H.section(KD['section'], SPECIAL_CAP[k] if s['interests'] else None, GUIDE.link('importance-page')))
+        o.append(H.section(KD['section'], (STARTS_CAP if counting else SPECIAL_CAP[k]) if s['interests'] else None, GUIDE.link('importance-page')))
         in_words = [d for d in interests_listed(sp) if not is_page(d.get('id'))]
         if s['interests'] or in_words: o.append('<table class="scored"><thead><tr><th class="rk">#</th><th>Interest</th><th>Validity</th><th title="How far the reason speaks to this interest: its linkage to the interest, argued on a linkage page of its own, and 1 until one exists">Linkage</th><th>Effective</th><th>Relative</th><th>Value</th></tr></thead><tbody>')
         tot = sum(e for _, _, _, e in s['interests']) or 1
@@ -2796,21 +2870,19 @@ def render_special(c, pid):
         weigh = lambda side, w, first=False: add_form(H.up, 'argument', side, key, first=first, override={'label': f'Add a reason it matters {w}'})
         more, less = sp['args']['agree'], sp['args']['disagree']
         if more or less:
-            o.append(H.section(MATTERS_TITLE, 'No score reads these yet: Importance is the largest Effective above.' if s['interests'] else
+            o.append(H.section(MATTERS_TITLE, MATTERS_COUNT if counting else 'No score reads these yet: Importance is the largest Effective above.' if s['interests'] else
                                'No score reads these yet: Importance keeps its starting value until an interest with a page of its own is listed.', GUIDE.link('importance-page')))
             o.append(two_sided(H, c, 'Reasons it matters more', 'Reasons it matters less', pat_table(more, s['rows']['agree'], ()) + weigh('agree', 'more', not more),
-                               pat_table(less, s['rows']['disagree'], ()) + weigh('disagree', 'less', not less)) + '</section>')
+                               pat_table(less, s['rows']['disagree'], ()) + weigh('disagree', 'less', not less)) + (weights_line() if counting else '') + '</section>')
     else:
         o.append(H.section(KD['section'], SPECIAL_CAP.get(k, KD['blurb']), GUIDE.link(f'{k}-page')))
         o.append(two_sided(H, c, KD['agree'], KD['disagree'],
                            pat_table(sp['args']['agree'], s['rows']['agree'], KD['patterns'][0]) + add_form(H.up, 'argument', 'agree', key),
                            pat_table(sp['args']['disagree'], s['rows']['disagree'], KD['patterns'][1]) + add_form(H.up, 'argument', 'disagree', key)))
         tot_name = 'quality score' if k == 'media' else 'validity score' if k == 'interest' else KD['label'].lower() + ' score'
-        tot = (f'Weight for {f2(s["counted"]["weight_for"])} · weight against {f2(s["counted"]["weight_against"])} · being listed '
-               f'{f2(s["counted"]["listing"])} · {tot_name} {f2(s["counted"]["unheld"])}'
-               + (f', held to {f2(s["score"])} by a necessary helping argument' if s['counted']['held_by'] else '') if counting else
-               f'Total agree {f2(s["pro"])} · total disagree {f2(s["con"])} · {tot_name} {f2(s["truth"])}')
-        o.append((f'<p class="tot">{tot}</p>' if sp['args']['agree'] or sp['args']['disagree'] else '') + '</section>')
+        tot = (weights_line() if counting else
+               f'<p class="tot">Total agree {f2(s["pro"])} · total disagree {f2(s["con"])} · {tot_name} {f2(s["truth"])}</p>')
+        o.append((tot if sp['args']['agree'] or sp['args']['disagree'] else '') + '</section>')
         if k == 'media':
             o.append(H.section(KD['section2'], KD['blurb2']))
             o.append(two_sided(H, c, KD['agree2'], KD['disagree2'], pat_table(sp.get('iargs', {}).get('agree', []), s['rows']['iagree'], KD['patterns2'][0]), pat_table(sp.get('iargs', {}).get('disagree', []), s['rows']['idisagree'], KD['patterns2'][1])))
@@ -2818,14 +2890,14 @@ def render_special(c, pid):
     # check table
     checks = []
     if k == 'linkage':
-        lk = s['score'] if counting else t
+        lk = score_value(c, pid)
         checks = [('Exact wording of Y, read from its page', esc(c.text(y)) if is_page(y) else ''), ('Exact wording of X, read from its page', esc(c.text(x)) if is_page(x) else ''),
                   (bridge_label(k), esc(sp.get('bridge') or '')), ('Computed linkage score', (f'{f2(lk)}, held there by a helping argument; {f2(s["counted"]["unheld"])}' if counting and s['counted']['held_by'] else f2(lk))
                    + f' from {reasons_n(s["nagree"])} to agree and {s["ndis"]} to disagree'),
                   ('Flag if below 0.7 (a working rule of thumb)', ('Flagged: ' + ('argue the helping argument that holds it down, or find' if s['counted']['held_by'] else
                                                                  'answer the reasons to disagree above, or find' if s['counted']['helping'] else
                                                                  'name the helping argument X needs to bear on Y, or find') + ' a better argument for Y.')
-                   if counting and lk < 0.7 else 'Flagged: the action is to find better evidence for Y, not to reach with X.' if lk < 0.7 else 'Not flagged')]
+                   if helps and lk < 0.7 else 'Flagged: the action is to find better evidence for Y, not to reach with X.' if lk < 0.7 else 'Not flagged')]
     elif k == 'importance':
         top = max(s['interests'], key=lambda t_: t_[3]) if s['interests'] else None
         checks = [(f'The {sp.get("rowkind") or "reason"}, read from its page', esc(c.text(x)) if is_page(x) else ''), ('The belief, read from its page', esc(c.text(y)) if is_page(y) else ''),
@@ -2840,8 +2912,9 @@ def render_special(c, pid):
                   ('Latest reading (with source)', linked(sp.get('latest') or '')), ('Basic test: do the two sides expect different readings?', test),
                   ('Computed validity', f'{f2(t)} from {reasons_n(s["nagree"])} to agree and {s["ndis"]} to disagree')]
     elif k == 'uniqueness':
+        u = score_value(c, pid)
         checks = [('Exact wording of X', esc(c.text(x)) if is_page(x) else ''), ('Exact wording of Z', esc(c.text(y)) if is_page(y) else ''), (bridge_label(k), esc(sp.get('bridge') or '')),
-                  ('Computed uniqueness score', f'{f2(t)}: X keeps {pct(t)} of its score on the parent page'), ('Overlap discount applied to X', pct(1 - t))]
+                  ('Computed uniqueness score', f'{f2(u)}: X keeps {pct(u)} of its score on the parent page'), ('Overlap discount applied to X', pct(1 - u))]
     elif k == 'equivalence':
         checks = [('Exact wording of X', esc(c.text(x)) if is_page(x) else ''), ('Exact wording of Y', esc(c.text(y)) if is_page(y) else ''), (bridge_label(k), esc(sp.get('bridge') or '')),
                   ('Computed equivalence score', f2(t)), ('Verdict', equiv_verdict(t)),
@@ -2862,11 +2935,11 @@ def render_special(c, pid):
         said = f' Typed by an author: {" and ".join(typed)}.' if typed else ''
         o.append(H.section('Check table', f'The checks, answered from the pages above.{said}', GUIDE.link(f'{k}-page')))
         o.append('<table class="plain check"><tbody>' + ''.join(f'<tr><td class="rk">{i}</td><td class="lab">{esc(lab)}</td><td class="u">{val}</td></tr>' for i, (lab, val) in enumerate(checks, 1)) + '</tbody></table></section>')
-    if counting: o.append(helping_section(H, c, pid))
-    hidden = ('assume_fail', 'bias_up', 'bias_down') if counting else ('assume_hold', 'assume_fail', 'bias_up', 'bias_down')
+    if helps: o.append(helping_section(H, c, pid))
+    hidden = ('assume_fail', 'bias_up', 'bias_down') if helps else ('assume_hold', 'assume_fail', 'bias_up', 'bias_down')
     if any(sp.get(k_) for k_ in hidden):
         o.append(H.section('Hidden assumptions and bias risks', 'Each is a claim with its own page, scored like any other.', GUIDE.link(f'{k}-page')))
-        o.append(two_sided(H, c, KD['assume'][0], KD['assume'][1], '' if counting else simple_rows(H, c, sp.get('assume_hold', [])), simple_rows(H, c, sp.get('assume_fail', []))))
+        o.append(two_sided(H, c, KD['assume'][0], KD['assume'][1], '' if helps else simple_rows(H, c, sp.get('assume_hold', [])), simple_rows(H, c, sp.get('assume_fail', []))))
         o.append(two_sided(H, c, KD['bias'][0], KD['bias'][1], simple_rows(H, c, sp.get('bias_up', []), votes=True), simple_rows(H, c, sp.get('bias_down', []), votes=True)) + '</section>')
     if k == 'importance' and not (sp['args']['agree'] or sp['args']['disagree']):
         o.append(H.section(ADD_PARTS, None, GUIDE.link('todo')) + '<div class="forms">' + weigh('agree', 'more', True) + weigh('disagree', 'less', True) + '</div></section>')
@@ -3159,13 +3232,11 @@ def debate_of(c, pid):
 
 def rule_of(c, pid):
     """The rule a page's Score is counted by (score_rules), None for a work. A kind of debate has one rule, with one
-    exception: a linkage page that a Score does not multiply by (a work's linkage to a belief, a reason's to an
+    exception: a page that argues a factor no Score multiplies by (a work's linkage to a belief, a reason's to an
     interest) keeps the rule that counts a reason once it is argued, because that is the number the media truth
-    score and the importance rule read from it (Corpus.link_counts)."""
+    score and the importance rule read from it (Corpus.from_the_day)."""
     d = debate_of(c, pid)
-    if d is None: return None
-    if d['id'] == 'linkage' and not c.link_counts(pid): return dict(SR.SCORE_RULES['argued'], id='argued')
-    return SR.rule_for(d['id'])
+    return None if d is None else SR.rule_for(d['id'], (d['id'],) if c.from_the_day(pid) else ())
 
 def score_value(c, pid):
     """The one number a page leads with, by the rule for its kind of debate; None for a work. On a belief or claim page
@@ -3174,7 +3245,7 @@ def score_value(c, pid):
     d = debate_of(c, pid)
     if d is None: return None
     s = c.stats(pid)
-    return s['score'] if rule_of(c, pid)['id'] in ('count', 'linkage') else s['truth']
+    return s['score'] if c.kind(pid) in ('belief', 'claim') or c.from_the_day(pid) else s['truth']
 
 def score_text(c, pid):
     """The Score as the page shows it: a signed number where every reason is counted, a percent on a factor page."""
@@ -3235,6 +3306,19 @@ def reasons_counted(t):
     if not (t['reasons_for'] or t['reasons_against']): return ''
     return f'{nn(t["reasons_for"])} independent reason{"" if t["reasons_for"] == 1 else "s"} for and {nn(t["reasons_against"])} against'
 
+def worded_alike(n):
+    """That a reason is worded nearly as other reasons beside it are, in words."""
+    return f'its wording is nearly that of {"another reason" if n == 2 else f"{n - 1} other reasons"} on the same side'
+
+def most_valid(H, c, pid):
+    """What an importance page's interests give, worked through, and nothing where none of them has a page of its own."""
+    s = c.stats(pid)
+    if not s.get('interests'): return ''
+    top, v, bears, e = max(s['interests'], key=lambda x: x[3])
+    n, k = len(interests_listed(c.specs[pid])), len(s['interests'])
+    return (f'{n} interest{"" if n == 1 else "s"} listed{"" if k == n else f", {k} with a page of its own" if k == 1 else f", {k} with pages of their own"}. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
+            f'{f2(bears)} = {pct(e)}.')
+
 def score_here(H, c, pid):
     """The rule worked through with this page's own numbers, so the Score can be checked without the method page."""
     d = debate_of(c, pid); rule = rule_of(c, pid)['id']; s = c.stats(pid); sp = c.specs[pid]
@@ -3249,25 +3333,28 @@ def score_here(H, c, pid):
                 f'{f2(t["weight_against"])}{found(t["findings_against"])}, each the sum of the Total scores shown under the reasons, '
                 f'findings and predictions filed on it: {f2(t["weight_for"])} − {f2(t["weight_against"])} = {sf(t["net"])}.'
                 + outcome_step(H, c, pid))
-    if rule == 'linkage':
+    if c.from_the_day(pid):
         t = s['counted']; held = f'{f2(t["listing"])} × {f2(t["start"])}'
         by = t['held_by']
         hold = (f' It needs a helping argument to be true, {rowref(H, c, by[0])}, and with everything filed on that claim\'s own page '
-                f'counted, that holds this linkage to {pct(t["value"])}.' if by else '')
-        if not (s['nagree'] + s['ndis']):
-            return (f'Nobody has filed a reason for or against it yet, so {"it" if by else "its Score"} {"starts at" if by else "is where it starts,"} '
+                f'counted, that holds this linkage to {pct(t["value"])}.' if by else
+                f' Nobody has filed a reason here that it is a new point, and {worded_alike(t["alike"])}, so the {t["alike"]} share the worth '
+                f'of one reason, which holds this uniqueness to {pct(t["value"])}.' if t.get('alike') else '')
+        argued, lead = s['nagree'] + s['ndis'], ''
+        if c.kind(pid) == 'importance':
+            at_stake = most_valid(H, c, pid)
+            if not argued: return (f'{at_stake} Nobody has filed a reason that it matters more or less yet, so its Score is where it starts.' if at_stake else
+                                   f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(t["start"])}.')
+            lead = f'{at_stake} That is where it starts. ' if at_stake else f'No interest with a page of its own is listed yet, so it starts at {pct(t["start"])}. '
+        if not argued:
+            return (f'Nobody has filed a reason for or against it yet, so {"it" if hold else "its Score"} {"starts at" if hold else "is where it starts,"} '
                     f'{pct(t["start"])}: {start_why(sp)}.' + hold)
-        return (f'{reasons_n(s["nagree"])} filed for it and {s["ndis"]} against. Being listed counts as one reason nobody has argued '
+        return (f'{lead}{reasons_n(s["nagree"])} filed for it and {s["ndis"]} against. Being listed counts as one reason nobody has argued '
                 f'yet, {f2(t["listing"])}. Everything for weighs {f2(t["weight_for"])} and everything against '
                 f'{f2(t["weight_against"])}, each the sum of the Total scores shown under the reasons: ({f2(t["weight_for"])} + {held}) ÷ '
                 f'({f2(t["weight_for"])} + {f2(t["weight_against"])} + {f2(t["listing"])}) = {pct(t["unheld"])}.' + hold)
     if rule == 'importance':
-        if not s.get('interests'):
-            return f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
-        top, v, bears, e = max(s['interests'], key=lambda x: x[3])
-        n, k = len(interests_listed(c.specs[pid])), len(s['interests'])
-        return (f'{n} interest{"" if n == 1 else "s"} listed{"" if k == n else f", {k} with a page of its own" if k == 1 else f", {k} with pages of their own"}. The most valid at stake is {rowref(H, c, top)}: validity {f2(v)} × linkage '
-                f'{f2(bears)} = {pct(e)}.')
+        return most_valid(H, c, pid) or f'No interest with a page of its own is listed yet, so its Score is where it starts, {pct(s["truth"])}.'
     if s['pro'] + s['con'] <= 0:
         return f'Nothing argued here moves it yet, so its Score is where it starts, {pct(b["p0"])}: {start_why(sp)}.'
     return (f'Reasons to agree add {f2(s["pro"])} and reasons to disagree {f2(s["con"])}. It starts at {p0} with weight {w}, '
@@ -3297,9 +3384,11 @@ def score_panel(H, c, pid):
         o.append(f'<p><span class="lab">Truth score</span> {f2(s["truth"])}. What this page passes up to any page that lists it as a reason. '
                  f'It counts a reason only once an argument or a source stands behind it.{cap} '
                  f'<a href="{up}method.html#compared">How the two compare</a>.</p>')
-    if rid == 'linkage':
+    if c.from_the_day(pid):
+        how = ('It reads the interests listed and no reason that it matters more or less.' if k == 'importance' else
+               'It counts a reason filed here only once an argument or a source stands behind it.')
         o.append(f'<p><span class="lab">Truth score&apos;s reading</span> {f2(s["truth"])}. What a truth score multiplies the reason by. '
-                 f'It counts a reason filed here only once an argument or a source stands behind it. <a href="{up}method.html#linkage-counted">How the two compare</a>.</p>')
+                 f'{how} <a href="{up}{rule["href"]}">How the two compare</a>.</p>')
     if d['id'] == 'policy' and k in ('belief', 'claim') and (s['cba']['ben'] or s['cba']['cos']):
         net = '' if s['netev'] is None else f': net expected value {sf(s["netev"])}'
         o.append('<p><span class="lab">Costs and benefits</span> Whether acting on it is worth what it costs is weighed apart from '
@@ -7145,8 +7234,8 @@ def read_by_a_score(c):
         c._read, n = {}, collections.Counter()
         for i, e in enumerate(c.rows[1]):
             part = READ_BY_A_SCORE.get((e.get('section'), e.get('side') or ''))
-            # an importance page is worked out from the interests it lists, and a reason filed on it is read by no Score yet
-            if part and e.get('section') == 'argument' and e['page'] in c.tabs and c.kind(c.tabs[e['page']]) == 'importance': part = None
+            # a reason that something matters more or less is read by a Score where the importance page counts it
+            if part and e.get('section') == 'argument' and e['page'] in c.tabs and c.kind(c.tabs[e['page']]) == 'importance' and not c.from_the_day(c.tabs[e['page']]): part = None
             if part:
                 line, kind, way = part
                 c._read.setdefault(e['page'], []).append((i, e, (line, n[e['page'], line]), kind, way)); n[e['page'], line] += 1
@@ -9478,7 +9567,12 @@ def page_json(c, pid):
                    if s['held'] else [])
     else:
         out.update(weight_for=round(s['pro'], 6), weight_against=round(s['con'], 6))
-        if c.link_counts(pid):
+        if c.from_the_day(pid) and k != 'linkage':
+            t = s['counted']
+            out['counting_every_reason'] = {
+                'weight_for': round(t['weight_for'], 6), 'weight_against': round(t['weight_against'], 6), 'being_listed': round(t['listing'], 6),
+                'start': round(t['start'], 6), 'before_wording': round(t['unheld'], 6), k: round(t['value'], 6)}
+        elif c.link_counts(pid):
             t = s['counted']
             out['counting_every_reason'] = dict(
                 weight_for=round(t['weight_for'], 6), weight_against=round(t['weight_against'], 6), being_listed=round(t['listing'], 6),
@@ -9798,10 +9892,12 @@ def render_grouping(c, title):
              f'In a Score, reasons on one side whose wording is nearly identical share the worth of one from the start. The '
              f'duplicate check flags it on the page ("Entries that may be the same point twice"; {flagged} page{"s" if flagged != 1 else ""} '
              f'carry the flag today), and the way to answer it is a uniqueness page: a claim of its own, "this reason makes a different '
-             f'point from that one", argued like any other. Its truth score multiplies the reason, so one argued to repeat another adds '
-             f'little or nothing. <em>This moves a score.</em></p>')
+             f'point from that one", argued like any other. '
+             + ('In a Score every reason filed there counts from the day it is posted, so one reason nobody has answered that it repeats another halves '
+                'it. In a truth score the page&rsquo;s own truth multiplies the reason. ' if 'uniqueness' in TALLY.FROM_THE_DAY else
+                'Its truth score multiplies the reason, so one argued to repeat another adds little or nothing. ') + '<em>This moves a score.</em></p>')
     if uniq:
-        o.append('<p class="tot">Uniqueness pages today: ' + '; '.join(f'{a(p)} reads {f2(c.truth(p))}' for p in uniq) + '.</p>')
+        o.append('<p class="tot">Uniqueness pages today: ' + '; '.join(f'{a(p)} reads {f2(score_value(c, p))}' for p in uniq) + '.</p>')
     o.append('<p>Independent findings that agree are not repeats. A finding replicated by many studies is one page with its replication '
              'count recorded, and replication raises how much the finding weighs, which is the opposite of the uniqueness discount and '
              'meant to be.</p></section>')
@@ -9888,7 +9984,8 @@ def render_grouping(c, title):
             ('The duplicate check', 'No', 'A match becomes a vote, and a vote is shown beside the score, never inside it.'),
             ('The same claim listed again on a page', 'Yes', 'It counts once, at its strongest reading.'),
             ('A reworded copy', 'Only once argued', 'In a truth score it counts in full until a uniqueness page argues the overlap.'),
-            ('A uniqueness page', 'Yes', 'Its truth score multiplies the reason it is attached to.'),
+            ('A uniqueness page', 'Yes', 'Its Score multiplies the reason it is attached to in a Score, and its truth score in a truth score.'
+                                         if 'uniqueness' in TALLY.FROM_THE_DAY else 'Its truth score multiplies the reason it is attached to.'),
             ('An equivalence page', 'No', 'At 0.90 or more it decides which wording is shown.'),
             ('How alike two claims read', 'A Score only', 'In a Score, reasons on one side whose wording is nearly identical share the worth of one. '
                                                           'In a truth score it flags pairs for somebody to argue and decides nothing.'),
@@ -10299,8 +10396,10 @@ LISTINGS = {
     'imp': dict(name='Importance', start=DEFIMP, posts='Does a listed argument matter more or less than it looks?', heads=('More than it looks', 'Less than it looks'),
                 title='How much would it matter?',
                 notes=[('Suppose it is true and bears', 'The question takes the argument as true and to the point, and asks how much is at stake in it.'),
-                       ('Where the number starts', 'An argument reads 0.50 until somebody lists the interests it speaks to. Then its importance is the '
-                        'most valid interest at stake, times how far the argument speaks to it.'),
+                       ('Where the number starts', 'An argument reads 0.50 until somebody lists the interests it speaks to. Then its importance '
+                        + ('starts at the most valid interest at stake, times how far the argument speaks to it. Every reason that it matters more or '
+                           'less counts from the day it is posted: one that nobody has answered takes 0.50 to 0.75 or to 0.25.' if 'importance' in TALLY.FROM_THE_DAY else
+                           'is the most valid interest at stake, times how far the argument speaks to it.')),
                        ('This listing only', 'The same argument has a separate importance on every other belief that lists it.')]),
     'uniq': dict(name='Uniqueness', start=DEFUNIQ, posts='Does a listed argument make a new point?', heads=('It makes a new point', 'It repeats another'),
                  title='Is it a new point here?',
@@ -10308,8 +10407,10 @@ LISTINGS = {
                          'and then something narrower. Claims somebody has filed or argued come first; the rest are placed by their wording.'),
                         ('Alike', 'How much the words of two claims overlap, from 0 to 1. It compares words and not meaning, so it can miss a repeat in '
                          'other words, and it is a list to check. Up to eight claims are shown in each group.'),
-                        ('What moves the number', 'Arguments on one side that read nearly alike (0.70 or more) share the worth of one until a uniqueness '
-                         'page says otherwise. Below that, an argument counts in full until somebody argues that it repeats another.')]),
+                        ('What moves the number', 'Arguments on one side that read nearly alike (0.70 or more) share the worth of one until '
+                         + ('somebody argues that one is a new point. Below that, an argument counts in full until somebody argues that it repeats '
+                            'another, and one such reason nobody has answered halves it.' if 'uniqueness' in TALLY.FROM_THE_DAY else
+                            'a uniqueness page says otherwise. Below that, an argument counts in full until somebody argues that it repeats another.'))]),
 }
 
 

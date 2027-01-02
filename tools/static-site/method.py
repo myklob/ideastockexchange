@@ -24,6 +24,7 @@ import market as MARKET
 import history as HISTORY
 import predictions as PRED
 import score_rules as SR
+import tally as TALLY
 
 NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
@@ -54,6 +55,33 @@ def count_words(n):
     return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else f'{n:,}'
 
 
+def factor_counts(c, f2, CONST):
+    """How a uniqueness and an importance are counted in a Score, each told once its kind of page counts every reason from the
+    day it is posted (tally.FROM_THE_DAY), with what that does to the pages that have a reason filed on them."""
+    out, rule = [], '<span class="form">{} = (weight for + listing × start) ÷ (weight for + weight against + listing)</span>'
+    def today(kind):
+        pages = [c.stats(p) for p in c.specs if c.kind(p) == kind and c.from_the_day(p) and c.stats(p)['nagree'] + c.stats(p)['ndis'] > 0]
+        if not pages: return ''
+        moved = sum(1 for s in pages if abs(s['score'] - s['truth']) > 0.005)
+        return (f'Of the {count_words(len(pages))} {kind} page{"" if len(pages) == 1 else "s"} with a reason filed on {"it" if len(pages) == 1 else "them"}, {count_words(moved)} '
+                f'read{"s" if moved == 1 else ""} differently from the truth score&rsquo;s reading, from {f2(min(s["score"] for s in pages))} to {f2(max(s["score"] for s in pages))}. ')
+    if 'uniqueness' in TALLY.FROM_THE_DAY:
+        out.append('<p class="blurb" id="uniqueness-counted"><b>So is a uniqueness.</b> Whether two reasons make one point is also a question no '
+                   'finding settles, so an objection that one repeats another used to move nothing. In a Score, being listed counts as one reason '
+                   'nobody has argued yet that the reason is a new point, and each reason filed on its uniqueness page weighs what a reason weighs in any Score: '
+                   + rule.format('Uniqueness') + f', with the start at {f2(CONST["DEFUNIQ"])}. One reason nobody has answered that it repeats another halves it, and a reason that it is a '
+                   'new point raises it again. Where the wording is nearly that of other reasons on the same side, the uniqueness is no more than an equal '
+                   'share of one reason, and opening a uniqueness page does not change that: the first reason filed there that it is a new point does. '
+                   + today('uniqueness') + '</p>')
+    if 'importance' in TALLY.FROM_THE_DAY:
+        out.append('<p class="blurb" id="importance-counted"><b>And an importance.</b> It starts where the <a href="#importance-page">most valid interest at stake</a> puts it, '
+                   f'or at {f2(CONST["DEFIMP"])} with none listed, and being listed counts as one reason nobody has argued yet that this is right. Each reason filed on the importance page '
+                   'that it matters more or less weighs what a reason weighs in any Score: ' + rule.format('Importance') + f'. From a start of {f2(0.5)}, one reason nobody '
+                   f'has answered that it goes to the heart of the question brings it to {f2(0.75)}, and one that it is a side issue to {f2(0.25)}. '
+                   + today('importance') + 'A work&rsquo;s importance is multiplied into no Score, so it reads its interests alone.</p>')
+    return ''.join(out)
+
+
 def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     """Return the whole page. `H` is a render_site.Html bound to this corpus; `script` is what every page loads
     beside its styles, and `foot` the line every page ends with."""
@@ -73,11 +101,11 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  'this table is the whole list, read from the same table the pages use.', a='score'))
     o.append('<table class="plain"><thead><tr><th>Kind of debate</th><th>The question</th><th>Its Score is worked out by</th></tr></thead><tbody>')
     for kid in SR.kinds():
-        d, r = SR.debate(kid), SR.rule_for(kid)
+        d, r = SR.debate(kid), SR.rule_for(kid, TALLY.FROM_THE_DAY)
         name = f'<a href="{d["href"]}">{esc(d["name"])}</a>' if d['href'] else esc(d['name'])
         o.append(f'<tr><td class="t">{name}</td><td class="u">{esc(d["asks"])}</td><td class="u"><a href="{r["href"]}">{esc(r["name"])}</a></td></tr>')
     o.append('</tbody></table><table class="plain" id="score-rules"><thead><tr><th>Rule</th><th>What it counts</th></tr></thead><tbody>')
-    for r in SR.SCORE_RULES.values():
+    for r in SR.rules(TALLY.FROM_THE_DAY):
         o.append(f'<tr><td class="t"><a href="{r["href"]}">{esc(r["name"])}</a></td><td class="u">{esc(r["says"])}<br>{esc(r["formula"])}.</td></tr>')
     o.append('</tbody></table>')
     o.append('<p class="blurb">A rule chooses only which number a page leads with. What a page passes up to the pages that list it as a '
@@ -143,7 +171,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
     o.append('<h3 class="sub">Two kinds of page score themselves differently</h3>')
     o.append('<p class="blurb">A linkage, uniqueness, equivalence or driver page is argued like any other claim and scores by the rules above. Two are not.</p>')
     o.append('<p class="form" id="importance-page"><span class="lab">Importance page</span> max over the interests it lists of Truth(the interest) × Linkage(how much the row speaks to it)</p>')
-    o.append('<p class="blurb">A maximum and not a sum, because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important. That linkage is itself an argued page where one exists, and the labelled constant for linkage where none does. An importance page with nothing listed under it reads its own starting point, which is 0.50 unless it cites something. Reasons filed there that the row matters more or less are shown on the page and read by no score yet.</p>')
+    o.append('<p class="blurb">A maximum and not a sum, because a reason that speaks to one interest that matters is important; listing five interests it barely touches is not five times as important. That linkage is itself an argued page where one exists, and the labelled constant for linkage where none does. An importance page with nothing listed under it reads its own starting point, which is 0.50 unless it cites something. Reasons filed there that the row matters more or less are shown on the page '
+             + ('and <a href="#importance-counted">counted in a Score</a>; a truth score does not read them.</p>' if 'importance' in TALLY.FROM_THE_DAY else 'and read by no score yet.</p>'))
     o.append('<p class="form" id="media"><span class="lab">Media page</span> quality from its own argument rows, influence from its Influence Arguments rows, each by the argued-truth rule above</p>')
     o.append('<p class="blurb">Quality is craft: is the work accurate in its checkable facts, well reasoned, well made, built on primary sources. Influence is effect: is it cited, did it change minds on record, does a decision trace to it. Both start at 0.50 and stay there until somebody argues them. Neither says whether what the work backs is true; that is read from the belief pages that cite it, as each belief&rsquo;s truth on a scale from &minus;1 to +1 (turned around where the work argues against the belief), averaged with the work&rsquo;s linkage to each belief as the weight; that average is the work&rsquo;s Media truth score. A work&rsquo;s row on a belief page ends in Quality &times; Linkage &times; Influence &times; Importance and is shown, not counted: the belief&rsquo;s score is its reasons, findings and predictions, because a book is a container for reasons rather than a reason. The yardsticks the list of best works ranks by, and what each one means, are on <a href="lists.html#works">the lists page</a>.</p>')
     o.append('<h3 class="sub">The evidence tiers</h3>')
@@ -192,7 +221,9 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              'how much each counts inside Truth. Every weight is 1 today, which leaves every factor as it stands, and each belief page shows the weights for its kind of question under its reasons. '
              'Uniqueness is automatic until somebody argues it: reasons on one side whose wording is nearly identical share the worth of one, '
              f'so two of them count half each and three a third each (the bar is a <a href="#equivalency">wording similarity</a> of {MERGE:.2f}, '
-             'the one that marks two pages as probably one), and a uniqueness page, once argued, replaces that. The same point in '
+             'the one that marks two pages as probably one), and '
+             + ('the first reason filed on a uniqueness page that one of them is a new point ends that for it. ' if 'uniqueness' in TALLY.FROM_THE_DAY else
+                'a uniqueness page, once argued, replaces that. ') + 'The same point in '
              'different words counts in full each time until somebody argues the overlap. '
              'On the page a row reads Truth, Argument score, Linkage, Importance and Uniqueness, ending in its Total score; linkage and '
              'importance belong to that one use of the argument, so the same argument has separate ones on every belief that lists it. A claim '
@@ -269,6 +300,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
              + 'A truth score keeps the linkage page&rsquo;s own truth, which the linkage page shows beside its Score. A work&rsquo;s linkage to a '
              'belief and a reason&rsquo;s linkage to an interest are not multiplied into any Score, so those pages keep the rule that counts '
              'a reason once it is argued.</p>')
+    o.append(factor_counts(c, f2, CONST))
     o.append('</section>')
 
     # ---------------------------------------------------------------- the two parts of a truth score
@@ -400,7 +432,7 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
                  ('Strength of evidence', 'starts', 'What kind of source is it, how many times has the result been repeated, and how often did it hold?', 'Yes'),
                  ('Linkage', 'linkage-counted', 'If it were true, would it strengthen or weaken this claim? Is it about the same subject, and does it answer the claim as stated?', 'Yes'),
                  ('Importance', 'importance-page', 'How much does what it says matter here?', 'Yes'),
-                 ('Uniqueness', 'compared', 'Does it repeat another reason on the page?', 'Yes'),
+                 ('Uniqueness', 'uniqueness-counted' if 'uniqueness' in TALLY.FROM_THE_DAY else 'compared', 'Does it repeat another reason on the page?', 'Yes'),
                  ('A fallacy somebody has named', 'checks', 'Does it commit a named fallacy? Anyone can file that as a reason, on the argument&rsquo;s own page or on its linkage page, and anyone can answer it there.', 'Yes'),
                  ('A fallacy the wording suggests', 'checks', 'Does it use a phrase that often marks a fallacy? The page asks, and people argue the answer.', 'No'),
                  ('Structural checks', 'checks', 'Does it lead back to itself, rest only on authority, or stand unanswered?', 'No'),
@@ -743,7 +775,8 @@ def render(c, H, esc, f2, pct, CONST, CONST_MEANING, WIKI, script, foot=''):
         ('Topic overlap and TopicRank', alg(6), 'Each belief is filed under one topic by an author; topic lists are ordered by counts of reasons.'),
         ('ReasonRank restarting evenly across every argument', alg(7), 'The walk restarts at the beliefs only and steps in proportion to Linkage × Importance × Uniqueness.'),
         ('Importance from scope, magnitude, reversibility and urgency', alg(9), 'An importance page: the largest validity × bears among the interests it lists.'),
-        ('Uniqueness computed as one minus the highest similarity', alg(10) + '; ' + wiki("ReasonRank: Google's PageRank for Arguments") + ' (its sample code)', 'In a truth score, presumed distinct until a uniqueness page is argued; the similarity is flagged and never scored. In a Score, reasons on one side whose wording is nearly identical share the worth of one.'),
+        ('Uniqueness computed as one minus the highest similarity', alg(10) + '; ' + wiki("ReasonRank: Google's PageRank for Arguments") + ' (its sample code)', 'In a truth score, presumed distinct until a uniqueness page is argued; the similarity is flagged and never scored. In a Score, reasons on one side whose wording is nearly identical share the worth of one'
+         + (', and every reason filed on a uniqueness page counts from the day it is posted.' if 'uniqueness' in TALLY.FROM_THE_DAY else '.')),
         ('Equivalency as a blend of a computed and an argued half', wiki('Equivalency Score:'), 'The argued equivalence page alone; the computed half carries weight zero.'),
         ('Lifecycle multipliers (active 1.0, weakened 0.7, conditional 0.8, outdated 0.3, refuted 0.1)', archived('dev-docs/Scoring-System.md', (81, 87), 'Scoring System'), 'None. A row argued false scores below zero through 2 × Truth &minus; 1.'),
         ('Only the first of several rows making one point counts, plus a corroboration boost', wiki('The Redundancy Problem') + '; '

@@ -33,6 +33,7 @@ wording that reads as two kinds at once is usually two claims, which Rule 3 alre
 import html, io, os, re, sys
 from collections import namedtuple
 import address as ADDRESS
+import tally as TALLY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'templates')
@@ -787,7 +788,10 @@ def lead_text(kid):
             'where the last column says; one that counts for it is a row on the agree side or a load-bearing component.' if kid in CLAIMS else
             f'These questions are argued on this page, and what they settle moves one factor of one row: {MOVES[k["moves"]]}.')
     if kid == 'importance':
-        lead += (' In the published engine the number is the strongest Validity x Linkage among the interests listed (questions 1 to 3). '
+        lead += (' In the published engine the number starts at the strongest Validity x Linkage among the interests listed (questions 1 to 3), '
+                 'and in a Score every reason filed under questions 4 to 7 moves it from the day it is posted. A truth score reads the '
+                 'interests alone.' if 'importance' in TALLY.FROM_THE_DAY else
+                 ' In the published engine the number is the strongest Validity x Linkage among the interests listed (questions 1 to 3). '
                  'Questions 4 to 7 are argued here and read by nothing yet, so a reason filed under them moves no score until the '
                  'engine reads them.')
     return lead
