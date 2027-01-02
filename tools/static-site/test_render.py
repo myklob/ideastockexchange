@@ -1288,25 +1288,25 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
     def card(self, name):
         i = self.h.find(f'<span>{name}</span>'); return self.h[i:self.h.find('</section>', i)]
 
-    def test_the_short_and_strong_cards_come_first_and_clear_their_bars(self):
+    def test_the_short_cards_come_first_and_clear_the_tests_they_name(self):
         import render_site as RS
-        self.assertLess(self.h.find('<span>Short and strong beliefs</span>'), self.h.find('<span>Search</span>'))
-        self.assertLess(self.h.find('<span>Short and strong reasons</span>'), self.h.find('<span>Search</span>'))
+        self.assertLess(self.h.find('<span>Short beliefs that test as true</span>'), self.h.find('<span>Search</span>'))
+        self.assertLess(self.h.find('<span>Short reasons that test as true and relevant</span>'), self.h.find('<span>Search</span>'))
         bs, rs = RS.short_beliefs(self.c), RS.short_reasons(self.c)
-        self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
+        self.assertTrue(bs and rs, 'a short list is empty on the live tables')
         best = RS.best_beliefs(self.c)[:max(3, len(self.c.beliefs) // 4)]
         for b in bs:
             self.assertIn(b, best); self.assertGreater(RS.MARKET.shown(RS.score_value(self.c, b)), 0)
         for p in rs:
             self.assertEqual(self.c.kind(p), 'claim')
             self.assertTrue(any(sec == 'argument' for _, sec, _ in self.c.uses[p]), 'a claim no page lists as a reason is on the reasons list')
-        # strong is read from the page's own numbers, never from where a claim sits in the tables: the reasons list once
+        # the truth test is read from the page's own numbers, never from where a claim sits in the tables: the reasons list once
         # took every claim many pages lean on, and led with one whose Score was below zero
         # each bar is held at the two decimals a page shows, so a reader can check it against the page
         shown = RS.MARKET.shown
         for p in bs + rs:
-            self.assertGreater(shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is called strong with nothing net filed for it')
-            self.assertGreater(shown(self.c.truth(p)), 0.5, f'{self.c.standalone(p)!r} is called strong with nothing cited beneath it')
+            self.assertGreater(shown(RS.score_value(self.c, p)), 0, f'{self.c.standalone(p)!r} is said to test as true with nothing net filed for it')
+            self.assertGreater(shown(self.c.truth(p)), 0.5, f'{self.c.standalone(p)!r} is said to test as true with nothing cited beneath it')
         bare = cited = 0
         for p in self.c.specs:
             if self.c.kind(p) in ('belief', 'claim') and shown(RS.score_value(self.c, p)) > 0:
@@ -1315,7 +1315,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
                 bare += t == 0.5; cited += t > 0.5
         self.assertTrue(bare and cited, 'no claim sits on one side of the bar, so it is untested')
         # the top quarter by Score, and the bar is that Score and not a count: a reason tied with the last one in is in
-        ahead = sorted((shown(RS.score_value(self.c, p)) for p in self.c.specs if RS.is_reason(self.c, p) and RS.ahead(self.c, p)), reverse=True)
+        ahead = sorted((shown(RS.score_value(self.c, p)) for p in self.c.specs if RS.true_and_relevant(self.c, p)), reverse=True)
         bar = ahead[min(len(ahead), max(3, len(ahead) // 4)) - 1]
         self.assertGreaterEqual(min(shown(RS.score_value(self.c, p)) for p in rs), bar, 'a reason outside the top quarter by Score is on the list')
         self.assertEqual(len(rs), sum(1 for v in ahead if v >= bar), 'a reason whose page shows the Score of the last one in was left off the list')
@@ -1323,8 +1323,8 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             n = [RS.words(self.c, p) for p in rows]
             self.assertEqual(n, sorted(n), 'not shortest first')
         # the card takes the first of each list that clear the home page's bar (engagement.py); the full list has them all
-        for rows, title in ((bs, 'Short and strong beliefs'), (rs, 'Short and strong reasons')):
-            shown = RS.engaged(self.c, rows)
+        for rows, title in ((bs, 'Short beliefs that test as true'), (rs, 'Short reasons that test as true and relevant')):
+            shown = RS.engaged(self.c, rows) if rows is bs else [p for p in rows if RS.debate_clears(self.c, p)]
             self.assertTrue(shown, f'no page of {title} clears the bar, so its card is untested')
             self.assertIn(f'href="p/{self.c.href(shown[0])}"', self.card(title))
             self.assertIn(f'Score {RS.score_text(self.c, shown[0])}', self.card(title), 'the card does not show the number the page leads with')
@@ -1335,6 +1335,57 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         with open(os.path.join(self.parent.dir, 'short.html')) as fh: page = fh.read()
         self.assertIn('id="reasons"', page)
         self.assertIn(f'href="p/{self.c.href(rs[0])}"', page)
+
+    def test_a_short_reason_is_shown_with_the_belief_it_bears_on_and_passes_the_relevance_test(self):
+        """The owner, January 2027, of a reason about pardons that stood alone on the home page: "'Strong' means nothing",
+        and "You would have to know the context". So no card or list is named strong, a listed reason names the belief it
+        is a reason for or against, and the relevance test its title names is checked: a Linkage above 0.50 to a belief
+        that lists a cost or a benefit."""
+        import render_site as RS, views as VW
+        c, shown = self.c, RS.MARKET.shown
+        cards = self.h[self.h.find('<div class="cards'):self.h.find('<p class="lede" id="about">')]
+        titles = re.findall(r'<h2\b[^>]*>\s*<span>([^<]+)</span>', cards)
+        self.assertTrue(titles)
+        for t in titles: self.assertNotIn('strong', t.lower(), 'a card is named strong, which says no test its entries pass')
+        with open(os.path.join(self.parent.dir, 'short.html')) as fh: page = fh.read()
+        self.assertNotIn('strong', readable(page).lower())
+        for key in ('short', 'shortreasons'):
+            self.assertNotIn('strong', ' '.join(x or '' for x in RS.EXPLAIN_BY[key]).lower())
+        rs = RS.short_reasons(c)
+        for p in rs:
+            parent, label, link = RS.relevant_to(c, p)
+            self.assertEqual(c.kind(parent), 'belief')
+            self.assertIn(label, ('reason to agree', 'reason to disagree'))
+            self.assertGreater(shown(link), 0.5, f'{c.standalone(p)!r} is said to be relevant with a Linkage of {f2(link)}')
+            self.assertTrue(VW.cba_rows(c, parent), 'the belief a reason is said to be relevant to lists no cost or benefit')
+            self.assertTrue(any(d.get('id') == p for side in ('agree', 'disagree') for d in c.specs[parent]['args'][side]),
+                            'the belief named under a reason does not list it')
+        # both sides of each half of the test stand in the live tables, or the test could not fail
+        true = [p for p in c.specs if RS.is_reason(c, p) and RS.ahead(c, p)]
+        self.assertTrue(any(RS.relevant_to(c, p) is None for p in true) and any(RS.relevant_to(c, p) for p in true))
+        # a Linkage held at the bar takes the reason off the list, and one just above it keeps it
+        victim, real = rs[0], c.link_shown
+        for value, stays in ((0.504, False), (0.506, True)):
+            c.link_shown = lambda lid, value=value: value
+            try: now = RS.relevant_to(c, victim)
+            finally: del c.link_shown
+            self.assertEqual(now is not None, stays, f'a reason whose Linkage shows {f2(value)} {"fails" if stays else "passes"} the relevance test')
+        # the home card and the list both name the belief under each reason they show
+        on_card = RS.home_reasons(c, 3)
+        # the card reads the engagement bar off the belief named under a reason, and states that rule at the page's foot
+        for p in on_card: self.assertTrue(c.engaged.home(RS.relevant_to(c, p)[0]), 'a reason is on the home page under a belief below the engagement bar')
+        self.assertTrue(any(not RS.debate_clears(c, p) for p in rs), 'every reason clears the bar, so it is untested')
+        self.assertIn('On Short reasons that test as true and relevant, the Engagement score is that of the belief named under each reason.', readable(self.h))
+        self.assertTrue(on_card)
+        card = self.card('Short reasons that test as true and relevant')
+        i = page.find('id="reasons"'); part = page[i:page.find('</section>', i)]
+        parent, label, link = RS.relevant_to(c, rs[0])
+        self.assertIn(f'A {label} with: <a href="p/{c.href(parent)}">', part, 'the list does not say what its first reason is for or against')
+        for p in on_card:
+            parent, label, link = RS.relevant_to(c, p)
+            line = f'A {label} with: <a href="p/{c.href(parent)}">'
+            self.assertIn(line, card, 'a reason on the home page does not say what it is a reason for or against')
+            self.assertIn(f'Linkage {f2(link)}', card)
 
     def test_no_card_on_the_home_page_lists_a_claim_with_more_filed_against_it_than_for_it(self):
         """The owner, December 2026, of a reason with a Score of -0.25 that led a card: "We can't have stupid arguments
@@ -1354,19 +1405,19 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
     def test_the_foot_of_the_home_page_says_what_the_cards_leave_out_and_no_more(self):
         """The line once read "a claim only while its Score is not below zero" above a card that listed a belief with a
         Score of -0.75, and a belief's own page calls it a kind of claim. A belief that is behind is left off only the
-        cards that call their beliefs strong or highest; the words say which, and every card is held to them."""
+        cards that say their beliefs test as true or score highest; the words say which, and every card is held to them."""
         import render_site as RS
         c = self.c
         facts = re.findall(r'<p\b[^>]*class="facts"[^>]*>(.*?)</p>', self.h, re.S)
         self.assertEqual(len(facts), 1, 'what the home page leaves out is no longer one line at its foot')
         line = readable(facts[0])
         self.assertIn('A claim page (such as a reason, a finding or a prediction filed under a belief) is on no card while its Score is below zero.', line)
-        self.assertIn('A belief with a Score below zero is left off Short and strong beliefs and Highest scoring beliefs, and can be on the other cards.', line)
+        self.assertIn('A belief with a Score below zero is left off Short beliefs that test as true and Highest scoring beliefs, and can be on the other cards.', line)
         self.assertNotIn('a claim only while', line)
         with open(os.path.join(self.parent.dir, 'lists.html')) as fh: lists = fh.read()
         i = lists.find('<section id="engagement"'); entry = readable(lists[i:lists.find('</section>', i)])
         self.assertGreater(i, 0)
-        self.assertIn('A belief with a Score below zero is left off the two cards that call their beliefs strong or highest, Short and strong beliefs and Highest scoring beliefs.', entry)
+        self.assertIn('A belief with a Score below zero is left off the two cards that say their beliefs test as true or score highest, Short beliefs that test as true and Highest scoring beliefs.', entry)
         self.assertIn('It can still be listed under Most argued over, Hardest to resolve and the cards that list votes', entry)
         self.assertIn('is not shown there on any card while its Score is below zero', entry)
         # and the cards do as the line says. The first belief each card lists is held to a Score of -0.75 and the home
@@ -1378,7 +1429,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             RS.score_value = lambda c, p: -0.75 if p == victim else real(c, p)
             try: return RS.render_index(c, 'Idea Stock Exchange')
             finally: RS.score_value = real
-        for name in ('Short and strong beliefs', 'Highest scoring beliefs'):
+        for name in ('Short beliefs that test as true', 'Highest scoring beliefs'):
             listed = on(self.h, name)
             self.assertTrue(listed, f'{name} lists nothing, so the line is untested for it')
             for b in listed:
@@ -1409,7 +1460,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             finally: RS.score_value = real
             self.assertEqual(victim in rows, stays, f'a claim whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} a card')
             self.assertEqual((down, back), (not stays, not stays))
-        # the Score a short and strong belief is held to, with the order of the best-beliefs list held still so that only
+        # the Score a short belief that tests as true is held to, with the order of the best-beliefs list held still so that only
         # the bar is tried
         bs = RS.short_beliefs(c)
         self.assertTrue(bs)
@@ -1419,25 +1470,25 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
             RS.best_beliefs = lambda c, limit=None: order[:limit] if limit else order
             try: now = RS.short_beliefs(c)
             finally: RS.score_value, RS.best_beliefs = real, real_best
-            self.assertEqual(victim in now, stays, f'a belief whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short and strong beliefs')
+            self.assertEqual(victim in now, stays, f'a belief whose Score is {value}, shown as {RS.sf(value)}, is {"left off" if stays else "on"} Short beliefs that test as true')
         self.assertEqual(RS.short_beliefs(c), bs, 'the corpus every test shares was left changed')
 
-    def test_a_short_and_strong_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
-        """Strong is both numbers a page shows: a Score above zero and a truth score above 0.50, the number a claim
+    def test_a_short_list_leaves_out_a_page_whose_truth_score_shows_a_half_or_less(self):
+        """The truth test is both numbers a page shows: a Score above zero and a truth score above 0.50, the number a claim
         reads while nothing cited stands beneath it. A test that only read the lists could pass with the truth half of
         the bar taken out, so one listed belief and one listed reason are held at it here."""
         import render_site as RS
         c = self.c
         bs, rs = RS.short_beliefs(c), RS.short_reasons(c)
-        self.assertTrue(bs and rs, 'a short-and-strong list is empty on the live tables')
+        self.assertTrue(bs and rs, 'a short list is empty on the live tables')
         held, real = {bs[0], rs[0]}, c.truth
         for value, stays in ((0.494, False), (0.5, False), (0.504, False), (0.506, True)):
             c.truth = lambda pid, value=value: value if pid in held else real(pid)
             try: nb, nr = RS.short_beliefs(c), RS.short_reasons(c)
             finally: del c.truth
             # the pages, not the sizes: the reasons list works out its cut again when one leaves
-            self.assertEqual(bs[0] in nb, stays, f'a belief whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short and strong beliefs')
-            self.assertEqual(rs[0] in nr, stays, f'a reason whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short and strong reasons')
+            self.assertEqual(bs[0] in nb, stays, f'a belief whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short beliefs that test as true')
+            self.assertEqual(rs[0] in nr, stays, f'a reason whose truth score shows {f2(value)} is {"left off" if stays else "on"} Short reasons that test as true and relevant')
         self.assertEqual((RS.short_beliefs(c), RS.short_reasons(c)), (bs, rs), 'the corpus every test shares was left changed')
 
     def test_the_relied_on_entry_says_what_the_home_card_leaves_out(self):
@@ -1467,7 +1518,7 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertNotIn('does not vanish from the list the moment it is argued false', every)
         self.assertIn('leaves out a claim page whose Score is below zero', every)
         self.assertNotIn('no card lists a claim whose Score is below zero', every, 'the wiki says of every claim what holds of a claim page')
-        self.assertIn('A belief whose Score is below zero is left off the two cards that call their beliefs strong or highest', every)
+        self.assertIn('A belief whose Score is below zero is left off the two cards that say their beliefs test as true or score highest', every)
         for text in (every, tour):
             self.assertNotRegex(text, r'first yardstick that tells (the cited works|them) apart', 'the wiki says the works card ranks by Most accurate')
             self.assertIn('never Most accurate' if text is tour else 'It never ranks by Most accurate', text)
@@ -1492,10 +1543,12 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         import render_site as RS
         c = self.c
         by_href = {c.href(p): p for p in c.specs}
-        pages = lambda card: {by_href[x] for x in re.findall(r'href="p/([^"#]+)"', card) if x in by_href}
+        # the page a line of a card lists is the first link of its cell; the belief named under a reason is what the
+        # reason is for or against, and is not listed by the card
+        pages = lambda card: {by_href[x] for x in re.findall(r'<td class="t"><a href="p/([^"#]+)"', card) if x in by_href}
         before = {t: pages(card) for t, card in self.cards_of(self.h).items() if t not in self.NOT_RANKED_PAGES}
         before = {t: ps for t, ps in before.items() if ps}
-        for name in ('Short and strong reasons', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
+        for name in ('Short reasons that test as true and relevant', 'Highest scoring beliefs', 'Most argued over', 'Hardest to resolve', 'Most relied on', 'What to argue next'):
             self.assertIn(name, before, f'{name} is not on the home page or lists nothing, so it is untested')
         held = set().union(*before.values())
         real = RS.argued_down
@@ -1704,9 +1757,9 @@ class TestANewcomerKnowsWhereToStart(unittest.TestCase):
         self.assertTrue(down and len(up) >= 3, 'the live tables hold nothing to try the filter on')
         self.assertEqual(RS.home_rows(c, down[:5] + up[:5], 3), up[:3], 'a claim with a Score below zero was taken for a card')
         # and on the page as built: hold the first reason of a card to be losing, and the card must drop it
-        name = '<span>Short and strong reasons</span>'
+        name = '<span>Short reasons that test as true and relevant</span>'
         card = lambda h: h[h.find(name):h.find('</section>', h.find(name))]
-        victim = RS.home_rows(c, RS.short_reasons(c), 1)[0]
+        victim = RS.home_reasons(c, 1)[0]
         self.assertIn(f'href="p/{c.href(victim)}"', card(self.h))
         real = RS.argued_down
         RS.argued_down = lambda c, p: p == victim or real(c, p)
@@ -2186,7 +2239,7 @@ class TestTheHomePageIsAWayInAndNotADump(unittest.TestCase):
             shown = [float(v.replace(',', '')) for href, v in listed if c.complete(c.tabs[href[:-5]]) == done]
             self.assertEqual(shown, sorted(shown, reverse=True), 'the ranked list is not in Score order')
         h = self.c['index.html']
-        for name, cell in (('Highest scoring beliefs', r'href="p/([^"]+)".*?<td class="sc">([^<]+)</td>'), ('Short and strong beliefs', r'href="p/([^"]+)".*?Score ([+-][\d.,]+)')):
+        for name, cell in (('Highest scoring beliefs', r'href="p/([^"]+)".*?<td class="sc">([^<]+)</td>'), ('Short beliefs that test as true', r'href="p/([^"]+)".*?Score ([+-][\d.,]+)')):
             i = h.find(f'<span>{name}</span>')
             got = [m.groups() for r in re.findall(r'<tr><td class="rk">.*?</tr>', h[i:h.find('</section>', i)], re.S) for m in [re.search(cell, r, re.S)]]
             self.assertTrue(got, f'{name} lists nothing')
